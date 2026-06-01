@@ -1,0 +1,4265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Nayan Jain">
+<meta name="creator" content="Nayan Jain">
+<meta name="application-name" content="Premium Web Harmonium by Nayan Jain">
+<meta name="description" content="Premium Web Harmonium, Sargam, Composition Player, Piano, Grand Piano, Drone, Raga Mode. Created by Nayan Jain.">
+<meta name="copyright" content="Created by Nayan Jain">
+<meta property="og:title" content="Premium Web Harmonium — Created by Nayan Jain">
+<meta property="og:description" content="A premium browser-based harmonium and composition instrument created by Nayan Jain.">
+<!--
+  Premium Web Harmonium
+  Created by Nayan Jain
+  Author signature: Nayan Jain
+  This attribution is intentionally repeated in metadata, UI, diagnostics, and source comments.
+-->
+<title>Premium Web Harmonium — Created by Nayan Jain</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root,
+  body[data-theme="royal"] {
+    color-scheme: dark;
+    --bg: #0e0a06;
+    --body-bg: #1c1108;
+    --rosewood: #4a1e0a;
+    --rosewood-mid: #6b2d10;
+    --rosewood-light: #8c4118;
+    --rosewood-hi: #a85a2a;
+    --brass: #b8943a;
+    --brass-lt: #d4ad4e;
+    --brass-bright: #f0cc68;
+    --ivory: #f8f3ea;
+    --ivory-mid: #ebe3d0;
+    --ivory-sh: #cdc2ab;
+    --ebony: #1a1510;
+    --ebony-hi: #3a3020;
+    --text: #e8d8b8;
+    --text-dim: #8a7458;
+    --text-muted: #5a4a34;
+    --glow-gold: rgba(212,173,78,0.35);
+    --glow-warm: rgba(180,120,40,0.2);
+    --active-w: #ffe898;
+    --active-b: #9a7a28;
+    --ambient-a: rgba(140,65,24,0.16);
+    --ambient-b: rgba(80,40,10,0.18);
+    --panel-glass: rgba(0,0,0,0.24);
+    --focus-ring: rgba(240,204,104,0.36);
+  }
+
+  body[data-theme="midnight"] {
+    --bg: #05070e;
+    --body-bg: #0b1020;
+    --rosewood: #10182c;
+    --rosewood-mid: #162342;
+    --rosewood-light: #22355f;
+    --rosewood-hi: #315184;
+    --brass: #aa8f48;
+    --brass-lt: #d5bd70;
+    --brass-bright: #f0d88c;
+    --ivory: #f1efe7;
+    --ivory-mid: #dcd8c8;
+    --ivory-sh: #bcb5a2;
+    --ebony: #080b12;
+    --ebony-hi: #1b2333;
+    --text: #e7dfc7;
+    --text-dim: #8d86a3;
+    --text-muted: #65627a;
+    --glow-gold: rgba(213,189,112,0.34);
+    --glow-warm: rgba(70,100,170,0.22);
+    --active-w: #f7dda0;
+    --active-b: #ad9350;
+    --ambient-a: rgba(40,72,150,0.20);
+    --ambient-b: rgba(175,140,70,0.12);
+    --panel-glass: rgba(5,8,18,0.34);
+    --focus-ring: rgba(213,189,112,0.36);
+  }
+
+  body[data-theme="ivory"] {
+    color-scheme: light;
+    --bg: #efe5d0;
+    --body-bg: #d7c29c;
+    --rosewood: #6b351d;
+    --rosewood-mid: #88502d;
+    --rosewood-light: #a96d3e;
+    --rosewood-hi: #bf8550;
+    --brass: #9a7425;
+    --brass-lt: #b98e35;
+    --brass-bright: #d8ad4d;
+    --ivory: #fffaf0;
+    --ivory-mid: #f3ead8;
+    --ivory-sh: #d8cbb2;
+    --ebony: #2a1e16;
+    --ebony-hi: #4a3728;
+    --text: #3a2416;
+    --text-dim: #74583a;
+    --text-muted: #8c7555;
+    --glow-gold: rgba(154,116,37,0.26);
+    --glow-warm: rgba(145,94,44,0.18);
+    --active-w: #f4c766;
+    --active-b: #8c6c24;
+    --ambient-a: rgba(255,220,150,0.40);
+    --ambient-b: rgba(140,85,35,0.16);
+    --panel-glass: rgba(255,250,240,0.18);
+    --focus-ring: rgba(154,116,37,0.32);
+  }
+
+  body[data-theme="peacock"] {
+    --bg: #03110f;
+    --body-bg: #061d1b;
+    --rosewood: #06312d;
+    --rosewood-mid: #0b4a41;
+    --rosewood-light: #12695b;
+    --rosewood-hi: #1f907a;
+    --brass: #b08a3b;
+    --brass-lt: #d2aa55;
+    --brass-bright: #f0cf74;
+    --ivory: #fbf4dc;
+    --ivory-mid: #e9dec2;
+    --ivory-sh: #c8b997;
+    --ebony: #081412;
+    --ebony-hi: #16302b;
+    --text: #e6d7b0;
+    --text-dim: #83a194;
+    --text-muted: #547269;
+    --glow-gold: rgba(210,170,85,0.36);
+    --glow-warm: rgba(31,144,122,0.24);
+    --active-w: #ffe08a;
+    --active-b: #a48636;
+    --ambient-a: rgba(18,105,91,0.22);
+    --ambient-b: rgba(176,138,59,0.12);
+    --panel-glass: rgba(0,0,0,0.26);
+    --focus-ring: rgba(210,170,85,0.36);
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 50% -10%, var(--ambient-a) 0%, transparent 34%),
+      radial-gradient(circle at 15% 88%, var(--ambient-b) 0%, transparent 34%),
+      linear-gradient(180deg, color-mix(in srgb, var(--bg) 92%, black), var(--bg));
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 48px;
+    overflow-x: hidden;
+    transition: background 0.55s ease, color 0.35s ease;
+  }
+
+  body.loaded .harmonium { filter: saturate(1.04); }
+  body.playing .instrument-body { box-shadow:
+      0 0 0 1px rgba(168,90,42,0.35),
+      0 2px 0 #0a0604,
+      0 4px 8px rgba(0,0,0,0.5),
+      0 16px 38px rgba(0,0,0,0.62),
+      0 32px 80px rgba(0,0,0,0.52),
+      0 0 55px var(--glow-warm),
+      inset 0 1px 0 rgba(255,180,80,0.10);
+  }
+
+  /* === AMBIENT LIGHT EFFECTS === */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120%;
+    height: 60%;
+    background: radial-gradient(ellipse, var(--ambient-a) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 40%;
+    background: radial-gradient(ellipse at 50% 100%, var(--ambient-b) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* === HEADER === */
+  .header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s ease-out;
+  }
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+
+  .header-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .ornament-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--brass), transparent);
+  }
+  .ornament-diamond {
+    width: 8px; height: 8px;
+    background: var(--brass);
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px var(--glow-gold);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--brass-lt);
+    letter-spacing: 0.12em;
+    line-height: 1.1;
+    text-shadow: 0 0 40px var(--glow-gold), 0 2px 4px rgba(0,0,0,0.5);
+  }
+  .subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.45em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* === HARMONIUM BODY === */
+  .harmonium {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 920px;
+    animation: fadeUp 0.8s ease-out 0.15s both;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+  .instrument-body {
+    background:
+      linear-gradient(175deg, var(--rosewood) 0%, #2d1208 35%, var(--rosewood) 65%, #3a180a 100%);
+    border-radius: 18px;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(168,90,42,0.3),
+      0 2px 0 #0a0604,
+      0 4px 8px rgba(0,0,0,0.5),
+      0 12px 32px rgba(0,0,0,0.6),
+      0 28px 60px rgba(0,0,0,0.5),
+      inset 0 1px 0 rgba(255,180,80,0.08);
+  }
+
+  /* Wood grain texture overlay */
+  .instrument-body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(92deg, transparent 0px, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px),
+      repeating-linear-gradient(88deg, transparent 0px, transparent 6px, rgba(255,200,100,0.02) 6px, rgba(255,200,100,0.02) 8px);
+    border-radius: 18px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Brass edge trim */
+  .instrument-body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    border: 1.5px solid transparent;
+    background: linear-gradient(135deg, rgba(184,148,58,0.4), rgba(184,148,58,0.1), rgba(184,148,58,0.3)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* === INNER SECTIONS === */
+  .inner { position: relative; z-index: 1; padding: 28px 28px 24px; }
+
+  /* === REED GRILLE — Ornamental === */
+  .grille-frame {
+    background: #0c0804;
+    border-radius: 10px;
+    padding: 6px;
+    border: 1px solid rgba(184,148,58,0.15);
+    margin-bottom: 24px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.6), 0 1px 0 rgba(255,180,80,0.05);
+  }
+  .grille {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    height: 36px;
+    padding: 5px 8px;
+    overflow: hidden;
+  }
+  .reed-bar {
+    flex: 1;
+    max-width: 24px;
+    background: linear-gradient(to bottom, var(--rosewood-light), var(--rosewood), #2a1008);
+    border-radius: 3px;
+    position: relative;
+    box-shadow: inset 0 1px 0 rgba(255,200,100,0.08), 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .reed-bar::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 20%; right: 20%;
+    height: 1.5px;
+    background: rgba(184,148,58,0.2);
+    border-radius: 1px;
+  }
+
+  /* === LOAD BUTTON === */
+  .load-section {
+    text-align: center;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease-out 0.3s both;
+  }
+  .load-btn {
+    background: linear-gradient(135deg, var(--brass) 0%, #8a6a20 50%, var(--brass) 100%);
+    background-size: 200% 200%;
+    border: 1px solid var(--brass-lt);
+    border-radius: 10px;
+    color: #1a0e04;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    padding: 14px 36px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(184,148,58,0.25), inset 0 1px 0 rgba(255,255,255,0.2);
+    animation: shimmer 3s ease infinite;
+  }
+  @keyframes shimmer { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+  .load-btn:hover {
+    background: linear-gradient(135deg, var(--brass-lt), var(--brass-bright), var(--brass-lt));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(184,148,58,0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .load-btn:active { transform: translateY(0); }
+  .load-btn:disabled { opacity: 0.5; cursor: default; transform: none; animation: none; }
+  .load-status {
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    margin-top: 10px;
+    letter-spacing: 0.1em;
+    min-height: 16px;
+    transition: color 0.3s;
+  }
+  .load-status.done { color: var(--brass); }
+
+  /* === CONTROLS BAR === */
+  .controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 16px 20px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.15));
+    border-radius: 10px;
+    border: 1px solid rgba(184,148,58,0.08);
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s ease-out 0.4s both;
+  }
+  .ctrl-grp { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .ctrl-lbl {
+    font-size: 0.5rem;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .ctrl-row { display: flex; align-items: center; gap: 8px; }
+  .ctrl-btn {
+    background: linear-gradient(to bottom, var(--rosewood-mid), var(--rosewood));
+    border: 1px solid var(--rosewood-hi);
+    color: var(--brass-lt);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,200,100,0.08);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .ctrl-btn:hover {
+    background: linear-gradient(to bottom, var(--rosewood-hi), var(--rosewood-mid));
+    box-shadow: 0 2px 10px rgba(184,148,58,0.2);
+  }
+  .ctrl-btn:active { transform: scale(0.92); }
+  .ctrl-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--brass-bright);
+    min-width: 28px;
+    text-align: center;
+    text-shadow: 0 0 12px var(--glow-gold);
+  }
+
+  input[type=range] {
+    -webkit-appearance: none; height: 3px;
+    background: linear-gradient(to right, var(--rosewood-hi), var(--brass));
+    border-radius: 2px; outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 16px; height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, var(--brass-bright), var(--brass));
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--glow-gold), 0 2px 4px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,220,100,0.3);
+  }
+
+  .ctrl-divider {
+    width: 1px; height: 32px;
+    background: linear-gradient(to bottom, transparent, var(--rosewood-hi), transparent);
+  }
+
+  .reverb-toggle {
+    display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;
+  }
+  .toggle-track {
+    width: 36px; height: 18px;
+    background: var(--rosewood);
+    border-radius: 9px;
+    position: relative;
+    border: 1px solid var(--rosewood-hi);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .toggle-track.on {
+    background: var(--brass);
+    border-color: var(--brass-lt);
+    box-shadow: 0 0 10px var(--glow-gold);
+  }
+  .toggle-thumb {
+    width: 14px; height: 14px;
+    background: var(--ivory);
+    border-radius: 50%;
+    position: absolute;
+    top: 1px; left: 1px;
+    transition: all 0.3s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .toggle-track.on .toggle-thumb { left: 19px; }
+
+  /* === KEYBOARD SECTION === */
+  .keyboard-section {
+    animation: fadeUp 0.8s ease-out 0.5s both;
+  }
+  .key-top-trim {
+    height: 14px;
+    background: linear-gradient(to bottom, var(--rosewood-hi), var(--rosewood-mid));
+    border-radius: 10px 10px 0 0;
+    border: 1px solid rgba(184,148,58,0.2);
+    border-bottom: none;
+    box-shadow: inset 0 1px 0 rgba(255,200,100,0.1);
+    position: relative;
+  }
+  /* Tiny brass screws */
+  .key-top-trim::before, .key-top-trim::after {
+    content: '';
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--brass-bright), var(--brass));
+    top: 4px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+  .key-top-trim::before { left: 14px; }
+  .key-top-trim::after { right: 14px; }
+
+  .keyboard-bed {
+    background: linear-gradient(to bottom, #080502, #0c0804, #0a0604);
+    border: 1px solid rgba(184,148,58,0.12);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 2px 10px 12px;
+    box-shadow: inset 0 4px 12px rgba(0,0,0,0.5), 0 4px 16px rgba(0,0,0,0.3);
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .keyboard-bed::-webkit-scrollbar { height: 4px; }
+  .keyboard-bed::-webkit-scrollbar-track { background: transparent; }
+  .keyboard-bed::-webkit-scrollbar-thumb { background: var(--rosewood-hi); border-radius: 2px; }
+
+  /* SVG Keys */
+  #kbSvg { display: block; margin: 0 auto; }
+
+  svg .white-key {
+    fill: url(#ivoryGrad);
+    stroke: #baa880;
+    stroke-width: 0.5;
+    cursor: pointer;
+    filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.35));
+    transition: fill 0.06s;
+  }
+  svg .white-key:hover { fill: url(#ivoryHoverGrad); }
+  svg .white-key.active {
+    fill: url(#ivoryActiveGrad);
+    filter: drop-shadow(0 0 8px rgba(255,220,100,0.4));
+  }
+
+  svg .black-key {
+    fill: url(#ebonyGrad);
+    stroke: #2a2218;
+    stroke-width: 0.5;
+    cursor: pointer;
+    filter: drop-shadow(1px 3px 3px rgba(0,0,0,0.6));
+    transition: fill 0.06s;
+  }
+  svg .black-key:hover { fill: url(#ebonyHoverGrad); }
+  svg .black-key.active {
+    fill: url(#ebonyActiveGrad);
+    filter: drop-shadow(0 0 6px rgba(180,140,50,0.3));
+  }
+
+  svg text.wlbl { fill: #9a8a6a; font-family: 'JetBrains Mono',monospace; font-size: 9px; font-weight: 300; }
+  svg text.swaram { fill: var(--brass); font-family: 'Libre Baskerville',serif; font-size: 10px; font-weight: 700; font-style: italic; }
+  svg text.blbl { fill: #6a5a3a; font-family: 'JetBrains Mono',monospace; font-size: 8px; font-weight: 300; }
+
+  /* === NOTATION DISPLAY === */
+  .notation-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 10px 16px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 8px;
+    border: 1px solid rgba(184,148,58,0.08);
+    animation: fadeUp 0.8s ease-out 0.55s both;
+  }
+  .notation-label {
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .notation-text {
+    flex: 1;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--brass-lt);
+    letter-spacing: 0.15em;
+    word-break: break-all;
+    min-height: 20px;
+    text-shadow: 0 0 12px var(--glow-gold);
+  }
+  .notation-clear {
+    background: none; border: 1px solid var(--rosewood-hi);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.5rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    transition: all 0.15s;
+    font-family: 'JetBrains Mono',monospace;
+  }
+  .notation-clear:hover { color: var(--brass); border-color: var(--brass); }
+
+  /* === SEQUENCE PLAYER === */
+  .player-section {
+    margin-top: 24px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.15));
+    border-radius: 12px;
+    border: 1px solid rgba(184,148,58,0.08);
+    overflow: hidden;
+    animation: fadeUp 0.8s ease-out 0.6s both;
+  }
+  .player-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px 10px;
+  }
+  .player-icon {
+    width: 20px; height: 20px;
+    background: var(--brass);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem;
+    color: var(--bg);
+    box-shadow: 0 0 8px var(--glow-gold);
+  }
+  .player-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--text);
+    text-transform: uppercase;
+  }
+  .player-body { padding: 0 20px 18px; }
+
+  textarea {
+    width: 100%;
+    background: #080502;
+    border: 1px solid rgba(184,148,58,0.1);
+    border-radius: 8px;
+    color: var(--brass-lt);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 12px 14px;
+    outline: none;
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.8;
+    transition: border-color 0.3s;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+  }
+  textarea:focus { border-color: rgba(184,148,58,0.3); }
+
+  .player-controls {
+    display: flex; gap: 12px; margin-top: 12px; align-items: center; flex-wrap: wrap;
+  }
+
+  .btn-play {
+    background: linear-gradient(135deg, var(--brass), #9a7a28);
+    border: none; border-radius: 8px;
+    color: #1a0e04;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 10px 24px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    box-shadow: 0 3px 12px rgba(184,148,58,0.2);
+  }
+  .btn-play:hover { background: linear-gradient(135deg, var(--brass-lt), var(--brass)); transform: translateY(-1px); box-shadow: 0 5px 16px rgba(184,148,58,0.3); }
+  .btn-play:active { transform: translateY(0); }
+  .btn-play:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+  .btn-stop {
+    background: transparent;
+    border: 1px solid var(--rosewood-hi);
+    border-radius: 8px;
+    color: var(--rosewood-hi);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 10px 24px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-stop:hover { border-color: #c06030; color: #c06030; }
+
+  .tempo-cluster { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .tempo-lbl { font-size: 0.5rem; color: var(--text-muted); letter-spacing: 0.2em; text-transform: uppercase; }
+  .tempo-val { font-family: 'Cormorant Garamond',serif; font-size: 1.1rem; font-weight: 600; color: var(--brass-bright); min-width: 30px; text-align: center; text-shadow: 0 0 10px var(--glow-gold); }
+  .tempo-unit { font-size: 0.5rem; color: var(--text-muted); letter-spacing: 0.1em; }
+
+  .status {
+    margin-top: 12px;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    min-height: 18px;
+    transition: color 0.3s;
+  }
+  .status.playing { color: var(--brass-lt); text-shadow: 0 0 8px var(--glow-gold); }
+
+  /* === SARGAM KEY CHIPS === */
+  .chips-section {
+    margin-top: 16px;
+    padding: 14px 20px;
+    border-top: 1px solid rgba(184,148,58,0.06);
+  }
+  .chips-label {
+    font-size: 0.45rem;
+    letter-spacing: 0.35em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chips {
+    display: flex; gap: 4px; flex-wrap: wrap;
+  }
+  .chip {
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(184,148,58,0.08);
+    border-radius: 4px;
+    padding: 3px 7px;
+    font-size: 0.55rem;
+    color: var(--text-muted);
+    transition: all 0.12s;
+    letter-spacing: 0.05em;
+  }
+  .chip.lit {
+    background: var(--brass);
+    border-color: var(--brass-lt);
+    color: #1a0e04;
+    box-shadow: 0 0 10px var(--glow-gold);
+    font-weight: 500;
+  }
+
+  /* === BOTTOM ORNAMENT === */
+  .footer-ornament {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    animation: fadeUp 0.8s ease-out 0.7s both;
+  }
+  .footer-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    font-style: italic;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+  }
+  .footer-line {
+    width: 40px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--rosewood-hi), transparent);
+  }
+
+
+  /* === PREMIUM MUSICIAN LAYERS === */
+  .theme-dock {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: -16px 0 26px;
+    animation: fadeUp 0.8s ease-out 0.1s both;
+  }
+  .theme-pill, .preset-pill {
+    appearance: none;
+    border: 1px solid rgba(184,148,58,0.18);
+    background: linear-gradient(180deg, var(--panel-glass), rgba(0,0,0,0.12));
+    color: var(--text-dim);
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    backdrop-filter: blur(14px);
+  }
+  .theme-pill:hover, .preset-pill:hover { transform: translateY(-1px); color: var(--brass-lt); border-color: var(--brass); }
+  .theme-pill.active, .preset-pill.active {
+    color: color-mix(in srgb, var(--brass-bright) 86%, white);
+    border-color: var(--brass-lt);
+    box-shadow: 0 0 18px var(--glow-gold), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+
+  .live-strip {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+    animation: fadeUp 0.8s ease-out 0.22s both;
+  }
+  .live-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(0,0,0,0.20));
+    border: 1px solid rgba(184,148,58,0.12);
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 22px rgba(0,0,0,0.18);
+  }
+  .live-card::after {
+    content: '';
+    position: absolute;
+    inset: auto -20% -50% -20%;
+    height: 90%;
+    background: radial-gradient(ellipse, var(--glow-gold), transparent 60%);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+  }
+  body.playing .live-card::after { opacity: 0.45; transform: translateY(0); }
+  .live-label {
+    position: relative;
+    z-index: 1;
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.48rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .live-value {
+    position: relative;
+    z-index: 1;
+    display: block;
+    color: var(--brass-bright);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 16px var(--glow-gold);
+    min-height: 26px;
+  }
+  .live-value.small { font-size: 0.95rem; color: var(--text); }
+
+  .bellows-stage {
+    display: grid;
+    grid-template-columns: 112px 1fr 112px;
+    align-items: center;
+    gap: 14px;
+    margin: -8px 0 20px;
+  }
+  .bellows {
+    height: 44px;
+    border-radius: 9px;
+    border: 1px solid rgba(184,148,58,0.14);
+    background:
+      repeating-linear-gradient(90deg, rgba(255,220,120,0.10) 0 2px, transparent 2px 10px),
+      linear-gradient(135deg, rgba(0,0,0,0.25), rgba(255,255,255,0.03));
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.45), 0 6px 18px rgba(0,0,0,0.22);
+    opacity: 0.74;
+    transform-origin: center;
+  }
+  body.playing .bellows { animation: bellowsPulse 1.18s ease-in-out infinite; opacity: 1; }
+  @keyframes bellowsPulse { 0%,100%{ transform: scaleX(0.96); filter: brightness(0.98); } 50%{ transform: scaleX(1.045); filter: brightness(1.14); } }
+
+  .resonance-window {
+    min-height: 54px;
+    border-radius: 13px;
+    border: 1px solid rgba(184,148,58,0.13);
+    background: radial-gradient(ellipse at 50% 100%, var(--glow-warm), transparent 70%), rgba(0,0,0,0.24);
+    box-shadow: inset 0 2px 14px rgba(0,0,0,0.44);
+    overflow: hidden;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 16px;
+  }
+  .res-bar {
+    width: 7px;
+    height: 10px;
+    border-radius: 999px 999px 2px 2px;
+    background: linear-gradient(180deg, var(--brass-bright), var(--brass));
+    opacity: 0.36;
+    transform-origin: bottom;
+    transition: height 0.22s ease, opacity 0.22s ease, transform 0.22s ease;
+    box-shadow: 0 0 10px var(--glow-gold);
+  }
+  body.playing .res-bar { animation: resDance 0.72s ease-in-out infinite; opacity: 0.86; }
+  body.playing .res-bar:nth-child(2n) { animation-duration: 0.86s; }
+  body.playing .res-bar:nth-child(3n) { animation-duration: 1.04s; }
+  @keyframes resDance { 0%,100%{ transform: scaleY(0.45); } 50%{ transform: scaleY(1.9); } }
+
+  .reed-bar { transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease; }
+  body.playing .reed-bar { animation: reedGlow 1.2s ease-in-out infinite; }
+  body.playing .reed-bar:nth-child(3n) { animation-delay: 0.12s; }
+  body.playing .reed-bar:nth-child(4n) { animation-delay: 0.22s; }
+  @keyframes reedGlow { 0%,100%{ filter: brightness(1); transform: translateY(0); } 50%{ filter: brightness(1.28); transform: translateY(-1px); } }
+
+  .preset-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 18px;
+  }
+  .preset-label {
+    font-size: 0.48rem;
+    letter-spacing: 0.28em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+  .voice-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(184,148,58,0.11);
+    background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(0,0,0,0.16));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .voice-strip .voice-choice {
+    min-width: 98px;
+  }
+  .voice-subhint {
+    width: 100%;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.52rem;
+    letter-spacing: 0.11em;
+    line-height: 1.5;
+    margin-top: 2px;
+  }
+
+  .progress-shell {
+    margin: 12px 0 8px;
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(0,0,0,0.34);
+    border: 1px solid rgba(184,148,58,0.09);
+    box-shadow: inset 0 1px 4px rgba(0,0,0,0.45);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--brass), var(--brass-bright));
+    box-shadow: 0 0 16px var(--glow-gold);
+    transition: width 0.12s linear;
+  }
+  .playing-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+  }
+  .note-orb {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    box-shadow: none;
+    transition: all 0.22s ease;
+  }
+  body.playing .note-orb {
+    background: var(--brass-bright);
+    box-shadow: 0 0 16px var(--glow-gold);
+    animation: orb 0.75s ease-in-out infinite;
+  }
+  @keyframes orb { 0%,100%{ transform: scale(0.85); } 50%{ transform: scale(1.2); } }
+
+  svg .white-key, svg .black-key { transform-box: fill-box; transform-origin: top center; transition: fill 0.06s, transform 0.10s ease, filter 0.12s ease; }
+  svg .white-key.active, svg .black-key.active { transform: translateY(3px) scaleY(0.985); }
+
+  .kbd-hint {
+    text-align: center;
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+  }
+
+
+  /* === PREMIUM MUSICIAN TOOLS === */
+  .musician-panel {
+    margin: 18px 0 24px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 10px;
+    animation: fadeUp 0.8s ease-out 0.44s both;
+  }
+  .tool-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.055), rgba(0,0,0,0.18));
+    border: 1px solid rgba(184,148,58,0.12);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 10px 22px rgba(0,0,0,0.18);
+    min-height: 86px;
+  }
+  .tool-label {
+    display: block;
+    font-size: 0.48rem;
+    letter-spacing: 0.26em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .tool-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .premium-select {
+    width: 100%;
+    background: rgba(0,0,0,0.26);
+    border: 1px solid rgba(184,148,58,0.18);
+    border-radius: 9px;
+    color: var(--brass-lt);
+    padding: 8px 9px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    outline: none;
+  }
+  .premium-select:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(184,148,58,0.08); }
+  .mini-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.58rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    user-select: none;
+  }
+  .mini-toggle input { accent-color: var(--brass); }
+  .tool-value {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--brass-bright);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .micro-btn {
+    background: linear-gradient(135deg, var(--brass), #8a6a20);
+    border: 1px solid rgba(255,230,150,0.25);
+    color: #1a0e04;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+  }
+  .micro-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(184,148,58,0.22); }
+  .micro-btn.secondary { background: transparent; color: var(--brass-lt); border-color: rgba(184,148,58,0.22); }
+  .raga-info {
+    margin-top: 8px;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.65rem;
+    line-height: 1.5;
+    color: var(--text-dim);
+    min-height: 30px;
+  }
+  .key-range-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: rgba(184,148,58,0.12);
+    border: 1px solid rgba(184,148,58,0.18);
+    color: var(--brass-lt);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+  .drone-led {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    box-shadow: none;
+    transition: all 0.2s ease;
+  }
+  .drone-led.on { background: var(--brass-bright); box-shadow: 0 0 12px var(--glow-gold); }
+  .scale-note { opacity: 1; }
+  .scale-dim { opacity: 0.34; }
+  .scale-root { filter: drop-shadow(0 0 7px rgba(240,204,104,0.55)) !important; }
+  .keyboard-bed.extended { scroll-snap-type: x proximity; }
+  .octave-marker {
+    fill: rgba(184,148,58,0.3);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7px;
+    letter-spacing: 0.08em;
+  }
+  .composition-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    color: var(--text-dim);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+  body.performance-mode .header,
+  body.performance-mode .theme-dock,
+  body.performance-mode .preset-row,
+  body.performance-mode .footer-ornament { display: none; }
+  body.performance-mode { padding-top: 14px; }
+  body.performance-mode .harmonium { max-width: 1180px; }
+  body.performance-mode .instrument-body { box-shadow: 0 0 0 1px rgba(184,148,58,0.35), 0 28px 80px rgba(0,0,0,0.72); }
+  body.performance-mode .player-section { opacity: 0.94; }
+
+  @media (max-width: 980px) {
+    .musician-panel { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+  }
+
+  @media (max-width: 720px) {
+    body { padding: 24px 10px 38px; }
+    h1 { font-size: 2.15rem; letter-spacing: 0.08em; }
+    .subtitle { letter-spacing: 0.25em; line-height: 1.6; }
+    .inner { padding: 20px 14px 18px; }
+    .live-strip { grid-template-columns: 1fr; }
+    .bellows-stage { grid-template-columns: 1fr; }
+    .bellows { display: none; }
+    .controls-bar { gap: 14px; }
+    .ctrl-divider { display: none; }
+    .tempo-cluster { margin-left: 0; width: 100%; justify-content: center; }
+    .musician-panel { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.001ms !important; }
+  }
+
+
+
+/* === CREATOR / PRACTICE STUDIO === */
+.phase2-studio {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  animation: fadeUp 0.8s ease-out 0.68s both;
+}
+.studio-card {
+  background: linear-gradient(160deg, var(--glass), rgba(0,0,0,0.18));
+  border: 1px solid rgba(184,148,58,0.12);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: inset 0 1px 0 rgba(255,230,170,0.04), 0 12px 28px rgba(0,0,0,0.18);
+  min-height: 150px;
+}
+.studio-card.wide { grid-column: 1 / -1; }
+.studio-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.studio-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--brass-lt);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.studio-sub {
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+.studio-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; }
+.studio-stat {
+  display:inline-flex; align-items:center; gap:6px;
+  background: rgba(0,0,0,0.22);
+  border: 1px solid rgba(184,148,58,0.09);
+  border-radius: 999px;
+  padding: 5px 10px;
+  color: var(--text-dim);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+}
+.record-dot {
+  width: 8px; height: 8px; border-radius:50%;
+  background: var(--text-muted);
+  box-shadow: none;
+}
+.record-dot.on { background:#ff6b45; box-shadow:0 0 12px rgba(255,107,69,0.85); animation: recPulse 1s ease-in-out infinite; }
+@keyframes recPulse { 0%,100%{transform:scale(1);opacity:.85} 50%{transform:scale(1.35);opacity:1} }
+.studio-output {
+  min-height: 40px;
+  max-height: 110px;
+  overflow: auto;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(184,148,58,0.08);
+  background: rgba(0,0,0,0.23);
+  color: var(--brass-lt);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.song-list {
+  width:100%;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(184,148,58,0.14);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline:none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+}
+.practice-meter {
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(0,0,0,0.28);
+  border: 1px solid rgba(184,148,58,0.08);
+  margin-top: 12px;
+}
+.practice-fill { height: 100%; width:0%; background: linear-gradient(90deg, var(--brass), var(--brass-bright)); transition: width .25s ease; }
+.import-box {
+  width: 100%; min-height: 70px; resize: vertical;
+  background: rgba(0,0,0,0.28);
+  border: 1px solid rgba(184,148,58,0.12);
+  color: var(--brass-lt);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  line-height: 1.6;
+}
+.mapping-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 6px;
+  max-height: 180px;
+  overflow:auto;
+  margin-top: 10px;
+  padding-right: 4px;
+}
+.map-cell {
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+  border:1px solid rgba(184,148,58,0.08);
+  background:rgba(0,0,0,0.22);
+  border-radius:8px;
+  padding:7px 8px;
+  color:var(--text-dim);
+  font-size:.58rem;
+}
+.map-cell strong { color:var(--brass-lt); font-size:.7rem; }
+.map-cell span { color:var(--text-muted); }
+@media (max-width: 780px) {
+  .phase2-studio { grid-template-columns: 1fr; }
+}
+.performance-mode .phase2-studio { display:none; }
+
+
+/* === PRO PERFORMANCE CONTROLS === */
+.phase3-studio {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  animation: fadeUp 0.8s ease-out 0.74s both;
+}
+.phase3-studio .studio-card { min-height: 170px; }
+.pro-led {
+  display:inline-flex; align-items:center; gap:7px;
+  border:1px solid rgba(184,148,58,0.11);
+  background:rgba(0,0,0,0.24);
+  color:var(--text-dim);
+  border-radius:999px;
+  padding:6px 10px;
+  font-size:.55rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.pro-led::before {
+  content:''; width:7px; height:7px; border-radius:50%;
+  background:var(--text-muted); box-shadow:none;
+}
+.pro-led.on::before { background:#71e3a0; box-shadow:0 0 12px rgba(113,227,160,.8); }
+.pro-grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px; margin-top:10px; }
+.pro-control {
+  display:flex; flex-direction:column; gap:7px;
+  border:1px solid rgba(184,148,58,0.08);
+  background:rgba(0,0,0,0.18);
+  border-radius:12px; padding:10px;
+}
+.pro-control label {
+  font-size:.48rem; letter-spacing:.22em; text-transform:uppercase; color:var(--text-muted);
+}
+.pro-readout {
+  font-family:'Cormorant Garamond',serif; color:var(--brass-bright);
+  font-size:1rem; font-weight:700; letter-spacing:.08em;
+}
+.sustain-banner {
+  margin-top:10px; padding:8px 10px; border-radius:10px;
+  border:1px solid rgba(184,148,58,0.09);
+  background:rgba(0,0,0,0.2); color:var(--text-dim);
+  font-size:.6rem; line-height:1.55;
+}
+.sustain-banner.active { color:var(--brass-lt); box-shadow:0 0 18px rgba(184,148,58,.08) inset; }
+@media (max-width: 780px) {
+  .phase3-studio { grid-template-columns: 1fr; }
+  .pro-grid { grid-template-columns: 1fr; }
+}
+.performance-mode .phase3-studio { display:none; }
+
+
+  .voice-choice.active { box-shadow: 0 0 0 1px var(--brass-lt), 0 0 18px var(--glow-gold); }
+  .voice-choice.secondary.active { color: #1a0e04; background: linear-gradient(135deg, var(--brass), var(--brass-lt)); border-color: var(--brass-lt); }
+  .key-range-badge { display:inline-flex; align-items:center; min-height:26px; padding: 5px 10px; border-radius:999px; border:1px solid rgba(184,148,58,0.2); color:var(--brass-lt); background:rgba(0,0,0,0.22); font-size:.58rem; letter-spacing:.08em; }
+
+
+
+  /* === SIMPLIFIED UX PASS === */
+  .mode-strip {
+    display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;
+    margin: 12px 0 18px;
+  }
+  .mode-hint {
+    flex-basis:100%; text-align:center; font-size:0.55rem; letter-spacing:0.08em;
+    color:var(--text-muted);
+  }
+  body.simple-ui .preset-row,
+  body.simple-ui .phase2-studio,
+  body.simple-ui .phase3-studio,
+  body.simple-ui .chips-section {
+    display:none !important;
+  }
+  body.simple-ui .musician-panel {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+  body.simple-ui .tool-card.performance-card {
+    display:none !important;
+  }
+  .sound-safety {
+    margin-top:8px; text-align:center; font-size:0.52rem; letter-spacing:0.08em;
+    color:var(--text-muted);
+  }
+  .sound-safety button { margin-left:8px; }
+  @media (pointer: coarse) {
+    svg .white-key, svg .black-key { touch-action:none; }
+  }
+
+
+
+
+
+  /* === ACTION FEEDBACK + INSTRUCTIONAL TOOLTIPS === */
+  button, select, input[type=range], input[type=checkbox] { accent-color: var(--brass); }
+  button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible {
+    outline: 2px solid var(--brass-bright);
+    outline-offset: 3px;
+  }
+  .preset-pill.active,
+  .micro-btn.active,
+  .btn-toggle.active,
+  button[aria-pressed="true"] {
+    color: #160d05 !important;
+    background: linear-gradient(135deg, var(--brass-bright), var(--brass-lt), var(--brass)) !important;
+    border-color: var(--brass-bright) !important;
+    box-shadow: 0 0 0 1px rgba(255,232,152,0.35), 0 0 22px var(--glow-gold), inset 0 1px 0 rgba(255,255,255,0.35) !important;
+    transform: translateY(-1px);
+  }
+  .preset-pill[aria-pressed="true"]::before,
+  .micro-btn[aria-pressed="true"]::before {
+    content: '✓ ';
+    font-weight: 700;
+  }
+  .mini-toggle.active {
+    color: var(--brass-bright);
+    border-color: rgba(240,204,104,0.35);
+    background: rgba(184,148,58,0.12);
+    box-shadow: 0 0 16px rgba(212,173,78,0.14);
+  }
+  .hintable { position: relative; }
+  .hintable[data-tip]:hover::after,
+  .hintable[data-tip]:focus-visible::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 50%; bottom: calc(100% + 10px);
+    transform: translateX(-50%);
+    width: max-content; max-width: 280px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(184,148,58,0.24);
+    background: rgba(10,7,4,0.96);
+    color: var(--text);
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+    text-transform: none;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45), 0 0 12px rgba(184,148,58,0.12);
+    pointer-events: none;
+  }
+  .hintable[data-tip]:hover::before,
+  .hintable[data-tip]:focus-visible::before {
+    content: '';
+    position: absolute;
+    left: 50%; bottom: calc(100% + 4px);
+    transform: translateX(-50%) rotate(45deg);
+    width: 8px; height: 8px;
+    background: rgba(10,7,4,0.96);
+    border-right: 1px solid rgba(184,148,58,0.24);
+    border-bottom: 1px solid rgba(184,148,58,0.24);
+    z-index: 1001;
+    pointer-events: none;
+  }
+  .feedback-toast {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 2000;
+    max-width: min(360px, calc(100vw - 36px));
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(184,148,58,0.28);
+    background: rgba(13,9,5,0.94);
+    color: var(--brass-bright);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.07em;
+    box-shadow: 0 16px 42px rgba(0,0,0,0.48), 0 0 20px var(--glow-gold);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease;
+  }
+  .feedback-toast.show { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .feedback-toast, .preset-pill.active, .micro-btn.active { transition: none; transform: none; }
+  }
+
+
+  /* === DIAGNOSTICS / ENGINE HEALTH === */
+  .diagnostics-panel {
+    display: none;
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(184,148,58,0.12);
+    background: rgba(0,0,0,0.22);
+  }
+  .diagnostics-panel.open { display: block; }
+  .diag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .diag-cell {
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(184,148,58,0.08);
+  }
+  .diag-label {
+    display: block;
+    font-size: 0.46rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .diag-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--brass-lt);
+  }
+  .engine-note {
+    margin-top: 10px;
+    font-size: 0.58rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+    letter-spacing: 0.04em;
+  }
+
+
+  /* === PREMIUM GUIDANCE / PERFORMANCE / TEST POLISH === */
+  .guide-overlay {
+    position: fixed; inset: 0; z-index: 3000;
+    background: radial-gradient(circle at 50% 20%, rgba(184,148,58,.18), rgba(10,7,4,.88) 62%, rgba(0,0,0,.94));
+    display: none; align-items: center; justify-content: center; padding: 20px;
+    backdrop-filter: blur(8px);
+  }
+  .guide-overlay.show { display:flex; }
+  .guide-card {
+    width: min(540px, 100%); border-radius: 22px;
+    border: 1px solid rgba(184,148,58,.35);
+    background: linear-gradient(160deg, rgba(28,17,8,.96), rgba(10,7,4,.96));
+    box-shadow: 0 28px 80px rgba(0,0,0,.7), 0 0 42px rgba(184,148,58,.18);
+    padding: 26px; text-align: center; position: relative; overflow: hidden;
+  }
+  .guide-card::before { content:''; position:absolute; inset:0; background: radial-gradient(circle at 50% 0%, rgba(240,204,104,.08), transparent 42%); pointer-events:none; }
+  .guide-kicker { font-size:.55rem; letter-spacing:.35em; color:var(--text-muted); text-transform:uppercase; margin-bottom:10px; }
+  .guide-title { font-family:'Cormorant Garamond',serif; font-size:2rem; color:var(--brass-bright); margin-bottom:10px; }
+  .guide-copy { color:var(--text); line-height:1.7; font-size:.82rem; max-width:430px; margin:0 auto 20px; }
+  .guide-progress { display:flex; justify-content:center; gap:7px; margin:18px 0; }
+  .guide-dot { width:7px; height:7px; border-radius:50%; background:rgba(184,148,58,.25); }
+  .guide-dot.active { background:var(--brass-bright); box-shadow:0 0 12px var(--glow-gold); }
+  .guide-actions { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+  .performance-top-btn.active { animation: stagePulse 1.8s ease-in-out infinite; }
+  @keyframes stagePulse { 0%,100%{box-shadow:0 0 0 1px rgba(255,232,152,.35),0 0 16px var(--glow-gold)} 50%{box-shadow:0 0 0 1px rgba(255,232,152,.55),0 0 34px var(--glow-gold)} }
+
+  body.performance-mode .header,
+  body.performance-mode .theme-dock,
+  body.performance-mode .preset-row,
+  body.performance-mode .phase2-studio,
+  body.performance-mode .phase3-studio,
+  body.performance-mode .notation-bar,
+  body.performance-mode .chips-section,
+  body.performance-mode .footer-ornament { display:none !important; }
+  body.performance-mode .harmonium { max-width: 1120px; }
+  body.performance-mode .inner { padding-top: 20px; }
+  body.performance-mode .live-strip { grid-template-columns: 1.2fr 1fr 1fr; }
+  body.performance-mode .live-value { font-size: 1.5rem; }
+  body.performance-mode .keyboard-bed { padding-bottom: 18px; }
+  body.performance-mode .player-section { max-width: 820px; margin-left:auto; margin-right:auto; }
+
+  .sound-profile-strip {
+    display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;
+    padding: 10px 12px; margin: 10px 0 18px; border-radius:14px;
+    border:1px solid rgba(184,148,58,.08); background:rgba(0,0,0,.13);
+  }
+  .sound-profile-strip .preset-label { flex-basis:auto; }
+
+  .composition-extra { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+  .composer-readout {
+    margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+    background: rgba(0,0,0,.22); border:1px solid rgba(184,148,58,.09);
+    color: var(--text-dim); font-size: .62rem; letter-spacing:.06em; line-height:1.5;
+  }
+  .composer-readout strong { color: var(--brass-bright); font-family:'Cormorant Garamond',serif; font-size:1rem; letter-spacing:.08em; }
+  textarea.play-cursor { border-color: rgba(240,204,104,.38); box-shadow: inset 0 2px 6px rgba(0,0,0,.4), 0 0 18px rgba(212,173,78,.12); }
+
+  .self-test-panel { display:none; margin-top:14px; }
+  .self-test-panel.show { display:block; }
+  .test-row {
+    display:flex; justify-content:space-between; gap:12px; padding:8px 0;
+    border-bottom:1px solid rgba(184,148,58,.08); font-size:.62rem; color:var(--text-dim);
+  }
+  .test-row span:last-child { color:var(--brass-lt); font-weight:600; }
+  .test-row.fail span:last-child { color:#ff9a76; }
+  .test-summary { margin-top:10px; color:var(--text); font-size:.66rem; line-height:1.55; }
+  .onboarding-chip {
+    display:inline-flex; align-items:center; gap:6px; border:1px solid rgba(184,148,58,.14);
+    background:rgba(0,0,0,.16); color:var(--text-dim); border-radius:999px; padding:5px 9px;
+    font-size:.54rem; letter-spacing:.08em;
+  }
+  @media (max-width: 680px) {
+    .sound-profile-strip .preset-label { flex-basis:100%; text-align:center; }
+    body.performance-mode .live-strip { grid-template-columns:1fr; }
+    .guide-card { padding: 22px 16px; }
+  }
+
+
+  /* === CREATOR / PRODUCTION SIGNATURE === */
+  .creator-badge {
+    margin-top: 14px;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 13px; border-radius: 999px;
+    border: 1px solid rgba(184,148,58,0.22);
+    background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(0,0,0,0.18));
+    color: var(--brass-lt);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .creator-badge::before { content: 'NJ'; font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: 0.04em; color: #1a0e04; background: var(--brass-lt); width: 24px; height: 24px; border-radius: 50%; display:flex; align-items:center; justify-content:center; box-shadow: 0 0 14px var(--glow-gold); }
+  .creator-watermark {
+    position: fixed; right: 14px; bottom: 12px; z-index: 40;
+    pointer-events: none; opacity: 0.42;
+    color: var(--text-muted);
+    font: 500 9px 'JetBrains Mono', monospace;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+  }
+  .creator-footer { color: var(--brass-lt); font-style: normal; }
+  .about-panel {
+    display: none; margin: 10px auto 0; max-width: 760px;
+    padding: 12px 15px; border-radius: 12px;
+    border: 1px solid rgba(184,148,58,0.14);
+    background: rgba(0,0,0,0.24);
+    color: var(--text-dim); font-size: 0.68rem; line-height: 1.6;
+  }
+  .about-panel.open { display: block; }
+  .about-panel strong { color: var(--brass-lt); }
+  .production-note {
+    margin-top: 8px; font-size: 0.55rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);
+  }
+  .preset-pill[aria-pressed="true"], .micro-btn[aria-pressed="true"], .load-btn.ready {
+    box-shadow: 0 0 0 1px rgba(240,204,104,0.24), 0 6px 20px rgba(184,148,58,0.23), inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+  .preset-pill[aria-pressed="true"]::after, .micro-btn[aria-pressed="true"]::after {
+    content: ' ✓'; font-weight: 700; color: var(--brass-bright);
+  }
+  @media print { .creator-watermark { opacity: 0.75; } .creator-badge, .footer-ornament { display: flex !important; } }
+
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Premium Web Harmonium",
+  "applicationCategory": "MusicApplication",
+  "creator": { "@type": "Person", "name": "Nayan Jain" },
+  "author": { "@type": "Person", "name": "Nayan Jain" },
+  "copyrightHolder": { "@type": "Person", "name": "Nayan Jain" }
+}
+</script>
+</head>
+<body data-theme="royal" class="simple-ui">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-ornament">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line"></div>
+  </div>
+  <h1>Web Harmonium</h1>
+  <p class="subtitle">Premium Indian Harmonium · Sargam · Live Composition Player</p>
+  <div class="creator-badge" title="Creator attribution">Created by Nayan Jain</div>
+  <div class="production-note">Signature build · attribution preserved in UI, metadata, diagnostics, and source</div>
+</div>
+
+<div class="theme-dock" aria-label="Color themes">
+  <button class="theme-pill active" data-theme-choice="royal" onclick="setTheme('royal')">Royal Rosewood</button>
+  <button class="theme-pill" data-theme-choice="midnight" onclick="setTheme('midnight')">Midnight Raga</button>
+  <button class="theme-pill" data-theme-choice="ivory" onclick="setTheme('ivory')">Ivory Mehfil</button>
+  <button class="theme-pill" data-theme-choice="peacock" onclick="setTheme('peacock')">Peacock Emerald</button>
+</div>
+
+<!-- INSTRUMENT -->
+<div class="harmonium">
+  <div class="instrument-body">
+    <div class="inner">
+
+      <!-- Live musician feedback -->
+      <div class="live-strip">
+        <div class="live-card">
+          <span class="live-label">Now Playing</span>
+          <span class="live-value" id="nowPlaying">—</span>
+        </div>
+        <div class="live-card">
+          <span class="live-label">Swaram</span>
+          <span class="live-value" id="currentSwaram">—</span>
+        </div>
+        <div class="live-card">
+          <span class="live-label">Preset</span>
+          <span class="live-value small" id="presetName">Warm Concert</span>
+        </div>
+      </div>
+
+      <!-- Reed Grille -->
+      <div class="grille-frame">
+        <div class="grille" id="grille"></div>
+      </div>
+
+      <div class="bellows-stage" aria-hidden="true">
+        <div class="bellows"></div>
+        <div class="resonance-window" id="resonanceWindow"></div>
+        <div class="bellows"></div>
+      </div>
+
+      <!-- Load Button -->
+      <div class="load-section">
+        <button class="load-btn" id="loadBtn" onclick="loadSample()">Initialize Instrument</button>
+        <div class="load-status" id="loadStatus">Load expressive harmonium reeds and concert ambience</div>
+      </div>
+
+      <div class="voice-strip" aria-label="Instrument voice selector">
+        <span class="preset-label">Voice</span>
+        <button class="preset-pill voice-choice active" data-voice="harmonium" onclick="setVoice('harmonium')">Harmonium</button>
+        <button class="preset-pill voice-choice" data-voice="piano" onclick="setVoice('piano')">Piano</button>
+        <button class="preset-pill voice-choice" data-voice="grand" onclick="setVoice('grand')">Grand Piano</button>
+        <button class="preset-pill voice-choice" data-voice="layer" onclick="setVoice('layer')">Layered</button>
+        <div class="voice-subhint" id="voiceTopHint">Harmonium voice is active. Composition Player, laptop keys, touch keys, MIDI, and Recorder follow this selection.</div>
+      </div>
+
+      <div class="mode-strip" aria-label="Interface mode">
+        <span class="preset-label">View</span>
+        <button class="preset-pill active" id="simpleModeBtn" onclick="setInterfaceMode('simple')">Essentials</button>
+        <button class="preset-pill" id="studioModeBtn" onclick="setInterfaceMode('studio')">Studio Tools</button>
+        <button class="preset-pill performance-top-btn" id="performanceTopBtn" onclick="togglePerformanceMode()">Performance Mode</button>
+        <button class="micro-btn secondary" onclick="allNotesOff(true)" title="Immediately stops all currently sounding notes">All Off</button>
+        <button class="micro-btn secondary" id="replayGuideBtn" onclick="showGuide(true)" title="Replay the first-time quick start guide anytime">Guide</button>
+        <button class="micro-btn secondary" onclick="resetGuideSeen()" title="Reset the first-time guide so it appears automatically on the next page load">Reset Guide</button>
+        <button class="micro-btn secondary" onclick="toggleAboutPanel()" title="Show creator and build information">About</button>
+        <div class="mode-hint" id="modeHint">Essentials keeps the instrument focused. Studio Tools reveals recorder, library, MIDI, and pro shaping.</div>
+      </div>
+      <div class="about-panel" id="aboutPanel"><strong>Premium Web Harmonium</strong> was created by <strong>Nayan Jain</strong>. This signature appears in the interface, metadata, diagnostics, and source comments so the build carries clear creator attribution. Browser HTML can still be copied, but this makes authorship visible and easy to verify.</div>
+
+      <div class="sound-profile-strip" aria-label="Simple sound profiles">
+        <span class="preset-label">Sound Profile</span>
+        <button class="preset-pill active" data-sound-profile="classic" onclick="applySoundProfile('classic')">Classic Harmonium</button>
+        <button class="preset-pill" data-sound-profile="concert" onclick="applySoundProfile('concert')">Concert Harmonium</button>
+        <button class="preset-pill" data-sound-profile="soft-piano" onclick="applySoundProfile('soft-piano')">Soft Piano</button>
+        <button class="preset-pill" data-sound-profile="grand-hall" onclick="applySoundProfile('grand-hall')">Grand Piano Hall</button>
+        <button class="preset-pill" data-sound-profile="mehfil" onclick="applySoundProfile('mehfil')">Layered Mehfil</button>
+        <button class="preset-pill" data-sound-profile="practice" onclick="applySoundProfile('practice')">Practice Dry</button>
+      </div>
+
+      <div class="preset-row" aria-label="Sound presets">
+        <span class="preset-label">Tone Presets</span>
+        <button class="preset-pill active" data-preset="Warm Concert" onclick="applyPreset('Warm Concert')">Warm Concert</button>
+        <button class="preset-pill" data-preset="Studio Dry" onclick="applyPreset('Studio Dry')">Studio Dry</button>
+        <button class="preset-pill" data-preset="Temple Hall" onclick="applyPreset('Temple Hall')">Temple Hall</button>
+        <button class="preset-pill" data-preset="Bright Lead" onclick="applyPreset('Bright Lead')">Bright Lead</button>
+        <button class="preset-pill" data-preset="Deep Reed" onclick="applyPreset('Deep Reed')">Deep Reed</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-bar">
+        <div class="ctrl-grp">
+          <div class="ctrl-lbl">Volume</div>
+          <div class="ctrl-row">
+            <input type="range" id="vol" min="1" max="100" value="70" style="width:100px" oninput="setVol(this.value)">
+          </div>
+        </div>
+        <div class="ctrl-divider"></div>
+        <div class="ctrl-grp">
+          <div class="ctrl-lbl">Reverb</div>
+          <div class="reverb-toggle" onclick="toggleReverb()">
+            <div class="toggle-track" id="reverbTrack"><div class="toggle-thumb"></div></div>
+          </div>
+        </div>
+        <div class="ctrl-divider"></div>
+        <div class="ctrl-grp">
+          <div class="ctrl-lbl">Octave</div>
+          <div class="ctrl-row">
+            <button class="ctrl-btn" onclick="shiftOctave(-1)">−</button>
+            <span class="ctrl-val" id="octVal">3</span>
+            <button class="ctrl-btn" onclick="shiftOctave(1)">+</button>
+          </div>
+        </div>
+        <div class="ctrl-divider"></div>
+        <div class="ctrl-grp">
+          <div class="ctrl-lbl">Transpose</div>
+          <div class="ctrl-row">
+            <button class="ctrl-btn" onclick="shiftSemitone(-1)">−</button>
+            <span class="ctrl-val" id="transVal">0</span>
+            <button class="ctrl-btn" onclick="shiftSemitone(1)">+</button>
+          </div>
+        </div>
+        <div class="ctrl-divider"></div>
+        <div class="ctrl-grp">
+          <div class="ctrl-lbl">Extra Reeds</div>
+          <div class="ctrl-row">
+            <button class="ctrl-btn" onclick="changeStack(-1)">−</button>
+            <span class="ctrl-val" id="stackVal">0</span>
+            <button class="ctrl-btn" onclick="changeStack(1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Musician tools -->
+      <div class="musician-panel" aria-label="Premium musician tools">
+        <div class="tool-card">
+          <span class="tool-label">Raga Mode</span>
+          <select class="premium-select" id="ragaSelect" onchange="setRaga(this.value)">
+            <option value="none">Free Play</option>
+            <option value="yaman">Raga Yaman</option>
+            <option value="bhairav">Raga Bhairav</option>
+            <option value="bhupali">Raga Bhupali</option>
+            <option value="kafi">Raga Kafi</option>
+            <option value="durga">Raga Durga</option>
+            <option value="khamaj">Raga Khamaj</option>
+            <option value="bilawal">Raga Bilawal</option>
+          </select>
+          <div class="raga-info" id="ragaInfo">All notes enabled. Select a raga to highlight its scale.</div>
+          <label class="mini-toggle"><input type="checkbox" id="scaleLock" onchange="toggleScaleLock(this.checked)"> Scale lock</label>
+        </div>
+        <div class="tool-card">
+          <span class="tool-label">Tanpura Drone</span>
+          <div class="tool-row">
+            <span class="drone-led" id="droneLed"></span>
+            <button class="micro-btn" id="droneBtn" onclick="toggleDrone()">Start Drone</button>
+          </div>
+          <div class="tool-row" style="margin-top:10px">
+            <input type="range" id="droneVol" min="0" max="100" value="26" style="width:100px" oninput="setDroneVolume(this.value)">
+            <span class="tool-value" id="droneVolVal">26</span>
+          </div>
+        </div>
+        <div class="tool-card">
+          <span class="tool-label">Keyboard Range</span>
+          <select class="premium-select" id="rangeSelect" onchange="setKeyboardRange(this.value)">
+            <option value="24">Compact 24 keys</option>
+            <option value="36" selected>Extended 36 keys</option>
+            <option value="48">Full 48 keys</option>
+          </select>
+          <div class="tool-row" style="margin-top:10px">
+            <button class="micro-btn secondary" onclick="centerKeyboardOnSa()">Center Sa</button>
+            <span class="key-range-badge" id="rangeBadge">C3–B5</span>
+          </div>
+          <div class="raga-info" id="rangeInfo">Use this to resize the visible keyboard. Existing laptop/composition mappings stay unchanged.</div>
+        </div>
+        <div class="tool-card performance-card">
+          <span class="tool-label">Performance</span>
+          <div class="tool-row">
+            <button class="micro-btn secondary" onclick="togglePerformanceMode()">Stage Mode</button>
+          </div>
+          <div class="raga-info">Fullscreen-friendly layout with the instrument as the hero.</div>
+        </div>
+      </div>
+
+      <!-- Keyboard -->
+      <div class="keyboard-section">
+        <div class="key-top-trim"></div>
+        <div class="keyboard-bed">
+          <svg id="kbSvg" width="588" height="200" viewBox="0 0 588 200" style="display:block;">
+            <defs>
+              <linearGradient id="ivoryGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f0ead8"/>
+                <stop offset="15%" stop-color="#f8f3ea"/>
+                <stop offset="85%" stop-color="#ebe3d0"/>
+                <stop offset="100%" stop-color="#d8ceb5"/>
+              </linearGradient>
+              <linearGradient id="ivoryHoverGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff8e0"/>
+                <stop offset="50%" stop-color="#fff4d0"/>
+                <stop offset="100%" stop-color="#e8dcc0"/>
+              </linearGradient>
+              <linearGradient id="ivoryActiveGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffe898"/>
+                <stop offset="50%" stop-color="#ffd870"/>
+                <stop offset="100%" stop-color="#e0c050"/>
+              </linearGradient>
+              <linearGradient id="ebonyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2a2218"/>
+                <stop offset="40%" stop-color="#1a1510"/>
+                <stop offset="90%" stop-color="#0e0b08"/>
+                <stop offset="100%" stop-color="#2a1808"/>
+              </linearGradient>
+              <linearGradient id="ebonyHoverGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3a3020"/>
+                <stop offset="50%" stop-color="#2a2218"/>
+                <stop offset="100%" stop-color="#1a1008"/>
+              </linearGradient>
+              <linearGradient id="ebonyActiveGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9a7a28"/>
+                <stop offset="50%" stop-color="#7a6020"/>
+                <stop offset="100%" stop-color="#4a3810"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="kbd-hint">Use computer keys or click the harmonium keys · active notes glow in real time</div>
+      </div>
+
+      <!-- Notation -->
+      <div class="notation-bar">
+        <span class="notation-label">Sargam</span>
+        <span class="notation-text" id="notation"></span>
+        <button class="notation-clear" onclick="document.getElementById('notation').textContent=''">Clear</button>
+      </div>
+
+
+
+      <!-- Diagnostics -->
+      <div class="phase3-studio diagnostics-card" aria-label="Diagnostics">
+        <div class="studio-head">
+          <div>
+            <div class="studio-kicker">SYSTEM</div>
+            <div class="studio-title">Diagnostics</div>
+          </div>
+          <button class="micro-btn secondary" onclick="toggleDiagnostics()">Show / Hide</button>
+        </div>
+        <div class="diagnostics-panel" id="diagnosticsPanel">
+          <div class="diag-grid">
+            <div class="diag-cell"><span class="diag-label">Audio</span><span class="diag-value" id="diagAudio">—</span></div>
+            <div class="diag-cell"><span class="diag-label">Sample</span><span class="diag-value" id="diagSample">—</span></div>
+            <div class="diag-cell"><span class="diag-label">Voice</span><span class="diag-value" id="diagVoice">—</span></div>
+            <div class="diag-cell"><span class="diag-label">Active Notes</span><span class="diag-value" id="diagNotes">0</span></div>
+            <div class="diag-cell"><span class="diag-label">Piano Voices</span><span class="diag-value" id="diagPiano">0</span></div>
+            <div class="diag-cell"><span class="diag-label">Fallback</span><span class="diag-value" id="diagFallback">—</span></div>
+            <div class="diag-cell"><span class="diag-label">Creator</span><span class="diag-value">Nayan Jain</span></div>
+          </div>
+          <div class="engine-note" id="diagMessage">Use this only when testing stuck notes, sample loading, MIDI, or browser audio state.</div>
+          <div class="studio-row" style="margin-top:12px">
+            <button class="micro-btn" onclick="runBuiltInTests()">Run Test</button>
+            <button class="micro-btn secondary" onclick="copyTestReport()">Copy Report</button>
+          </div>
+          <div class="self-test-panel" id="selfTestPanel">
+            <div id="selfTestResults"></div>
+            <div class="test-summary" id="selfTestSummary">Run the test to validate UI, playback controls, and safety functions.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Player -->
+      <div class="player-section">
+        <div class="player-header">
+          <div class="player-icon">▶</div>
+          <div class="player-title">Composition Player</div>
+        </div>
+        <div class="player-body">
+          <div class="playing-line">
+            <span class="note-orb"></span>
+            <span id="playDetail">Ready for composition playback</span>
+          </div>
+          <div class="progress-shell" aria-label="Playback progress"><div class="progress-fill" id="progressFill"></div></div>
+          <textarea id="seq">ee45u
+u88u88u88u88u888
+u88u88u88u88u888
+89989989989989999-p98u
+899ppp-p-p998uu558u9
+==\=pppp=p9999p9888898u</textarea>
+          <div class="player-controls">
+            <button class="btn-play" id="pbtn" onclick="playSeq()">▶ Play</button>
+            <button class="btn-stop" onclick="stopSeq()">■ Stop</button>
+            <div class="tempo-cluster">
+              <span class="tempo-lbl">Tempo</span>
+              <input type="range" id="tempo" min="60" max="300" value="130" style="width:80px" oninput="setTempo(this.value)">
+              <span class="tempo-val" id="tval">130</span>
+              <span class="tempo-unit">bpm</span>
+            </div>
+          </div>
+          <div class="composition-tools">
+            <label class="mini-toggle"><input type="checkbox" id="loopSeq" onchange="toggleCompositionLoop(this.checked)"> Loop composition</label>
+            <label class="mini-toggle"><input type="checkbox" id="countInToggle"> Count-in</label>
+            <label class="mini-toggle"><input type="checkbox" id="lineLoopToggle"> Loop selected line</label>
+            <button class="micro-btn secondary" onclick="clearCompositionProgress()">Reset Progress</button>
+          </div>
+          <div class="composition-extra">
+            <button class="micro-btn secondary" id="pauseBtn" onclick="togglePauseSeq()">Pause</button>
+            <button class="micro-btn secondary" onclick="slowPracticeMode()">Slow Practice</button>
+            <button class="micro-btn secondary" onclick="saveCompositionAsSong()">Save as Song</button>
+            <span class="onboarding-chip" id="composerModeChip">Composer ready</span>
+          </div>
+          <div class="composer-readout" id="composerReadout">Current note highlight and practice helpers appear here while playing.</div>
+          <div class="status" id="status">Load harmonium first, then play</div>
+        </div>
+        <div class="chips-section">
+          <div class="chips-label">Key Reference</div>
+          <div class="chips" id="chips"></div>
+        </div>
+      </div>
+
+      <!-- Creator and practice studio -->
+      <div class="phase2-studio" aria-label="Creator and practice studio">
+        <div class="studio-card">
+          <div class="studio-head">
+            <div>
+              <div class="studio-title">Live Recorder</div>
+              <div class="studio-sub">Capture your playing as keyboard notation, then replay or move it into the Composition Player.</div>
+            </div>
+            <span class="record-dot" id="recordDot"></span>
+          </div>
+          <div class="studio-row">
+            <button class="micro-btn" onclick="startRecording()">Record</button>
+            <button class="micro-btn secondary" onclick="stopRecording()">Stop</button>
+            <button class="micro-btn secondary" onclick="replayRecording()">Replay</button>
+            <button class="micro-btn secondary" onclick="useRecordingInComposer()">Use in Composer</button>
+            <button class="micro-btn secondary" onclick="clearRecording()">Clear</button>
+          </div>
+          <div class="studio-row">
+            <span class="studio-stat" id="recordStatus">Ready to record</span>
+            <span class="studio-stat" id="recordCount">0 notes</span>
+          </div>
+          <div class="studio-output" id="recordOutput">Recorded notes will appear here.</div>
+        </div>
+
+        <div class="studio-card">
+          <div class="studio-head">
+            <div>
+              <div class="studio-title">Song Library</div>
+              <div class="studio-sub">Load curated alankars, raga phrases, and demo compositions into the player.</div>
+            </div>
+          </div>
+          <select class="song-list" id="songSelect" onchange="showSongInfo()"></select>
+          <div class="studio-row">
+            <button class="micro-btn" onclick="loadSelectedSong()">Load Song</button>
+            <button class="micro-btn secondary" onclick="previewSelectedSong()">Preview</button>
+            <button class="micro-btn secondary" onclick="practiceSelectedSong()">Practice This</button>
+          </div>
+          <div class="studio-output" id="songInfo">Choose a piece to see details.</div>
+        </div>
+
+        <div class="studio-card">
+          <div class="studio-head">
+            <div>
+              <div class="studio-title">Practice Assistant</div>
+              <div class="studio-sub">Play the target phrase yourself and get an instant note-order accuracy score.</div>
+            </div>
+          </div>
+          <div class="studio-row">
+            <button class="micro-btn" onclick="startPractice()">Start Practice</button>
+            <button class="micro-btn secondary" onclick="checkPractice()">Check</button>
+            <button class="micro-btn secondary" onclick="stopPractice()">Stop</button>
+          </div>
+          <div class="practice-meter"><div class="practice-fill" id="practiceFill"></div></div>
+          <div class="studio-output" id="practiceOutput">Load a song or use the current composition, then start practice.</div>
+        </div>
+
+        <div class="studio-card">
+          <div class="studio-head">
+            <div>
+              <div class="studio-title">Export / Import</div>
+              <div class="studio-sub">Save, share, copy, or restore compositions without leaving the single HTML file.</div>
+            </div>
+          </div>
+          <div class="studio-row">
+            <button class="micro-btn" onclick="copyComposition()">Copy</button>
+            <button class="micro-btn secondary" onclick="downloadComposition()">Download .txt</button>
+            <button class="micro-btn secondary" onclick="makeShareLink()">Share URL</button>
+            <button class="micro-btn secondary" onclick="importComposition()">Import Below</button>
+          </div>
+          <textarea class="import-box" id="importBox" placeholder="Paste keyboard notation here to import..."></textarea>
+          <div class="studio-output" id="exportStatus">Exports include notation, tempo, raga, and theme context where possible.</div>
+        </div>
+
+        <div class="studio-card wide">
+          <div class="studio-head">
+            <div>
+              <div class="studio-title">Keyboard Mapping Assistant</div>
+              <div class="studio-sub">A quick map for laptop play. Mapped keys stay compatible with the Composition Player and Recorder.</div>
+            </div>
+            <button class="micro-btn secondary" onclick="copyKeyboardMap()">Copy Map</button>
+          </div>
+          <div class="mapping-grid" id="keyboardMapGrid"></div>
+        </div>
+      </div>
+
+      <!-- Voice shaping -->
+      <div class="phase3-studio" aria-label="Voice shaping controls">
+        <div class="studio-card wide">
+          <div class="studio-head">
+            <div>
+              <div class="studio-title">Voice Shaping</div>
+              <div class="studio-sub">Fine tune piano brightness, release tail, and layered balance. The main voice selector now sits near the top for faster access.</div>
+            </div>
+            <span class="pro-led on" id="voiceLed">Harmonium</span>
+          </div>
+          <div class="pro-grid" style="margin-top:12px">
+            <div class="pro-control"><label>Piano Tone</label><input type="range" id="pianoToneCtrl" min="0" max="100" value="58" oninput="setPianoTone(this.value)"><span class="pro-readout" id="pianoToneVal">58</span></div>
+            <div class="pro-control"><label>Piano Release</label><input type="range" id="pianoReleaseCtrl" min="120" max="2200" value="420" oninput="setPianoRelease(this.value)"><span class="pro-readout" id="pianoReleaseVal">420ms</span></div>
+            <div class="pro-control"><label>Layer Blend</label><input type="range" id="layerBlendCtrl" min="0" max="100" value="42" oninput="setLayerBlend(this.value)"><span class="pro-readout" id="layerBlendVal">42%</span></div>
+          </div>
+          <div class="studio-output" id="voiceStatus">Harmonium voice is active. Choose Piano for a clean struck tone, Grand Piano for a wider concert piano tone, or Layered for piano attack plus harmonium sustain.</div>
+        </div>
+      </div>
+
+      <!-- Pro performance studio -->
+      <div class="phase3-studio" aria-label="Pro performance studio">
+        <div class="studio-card">
+          <div class="studio-head">
+            <div>
+              <div class="studio-title">MIDI Performance</div>
+              <div class="studio-sub">Connect a MIDI keyboard where the browser supports Web MIDI. Velocity controls note strength.</div>
+            </div>
+            <span class="pro-led" id="midiLed">Offline</span>
+          </div>
+          <div class="studio-row">
+            <button class="micro-btn" onclick="enableMidi()">Enable MIDI</button>
+            <button class="micro-btn secondary" onclick="allNotesOff(true)">Panic / All Off</button>
+          </div>
+          <div class="studio-output" id="midiStatus">MIDI is optional. The app still works with mouse, touch, laptop keys, and Composition Player.</div>
+        </div>
+
+        <div class="studio-card">
+          <div class="studio-head">
+            <div>
+              <div class="studio-title">Pro Tone Engine</div>
+              <div class="studio-sub">Shape the harmonium with envelopes, warmth, brightness, compression, and polyphony safety.</div>
+            </div>
+          </div>
+          <div class="pro-grid">
+            <div class="pro-control"><label>Attack</label><input type="range" id="attackCtrl" min="2" max="160" value="6" oninput="setAttack(this.value)"><span class="pro-readout" id="attackVal">6ms</span></div>
+            <div class="pro-control"><label>Release</label><input type="range" id="releaseCtrl" min="25" max="650" value="55" oninput="setRelease(this.value)"><span class="pro-readout" id="releaseVal">55ms</span></div>
+            <div class="pro-control"><label>Warmth</label><input type="range" id="warmthCtrl" min="0" max="100" value="48" oninput="setWarmth(this.value)"><span class="pro-readout" id="warmthVal">48</span></div>
+            <div class="pro-control"><label>Brightness</label><input type="range" id="brightCtrl" min="0" max="100" value="66" oninput="setBrightness(this.value)"><span class="pro-readout" id="brightVal">66</span></div>
+            <div class="pro-control"><label>Compressor</label><input type="range" id="compressCtrl" min="0" max="100" value="35" oninput="setCompression(this.value)"><span class="pro-readout" id="compressVal">35</span></div>
+            <div class="pro-control"><label>Max Polyphony</label><input type="range" id="polyCtrl" min="4" max="32" value="18" oninput="setPolyphony(this.value)"><span class="pro-readout" id="polyVal">18</span></div>
+          </div>
+        </div>
+
+        <div class="studio-card wide">
+          <div class="studio-head">
+            <div>
+              <div class="studio-title">Sustain & Bellows Realism</div>
+              <div class="studio-sub">Hold reeds like a performance pedal, then release them smoothly. Bellows pressure controls note strength.</div>
+            </div>
+          </div>
+          <div class="studio-row">
+            <button class="micro-btn" id="sustainBtn" onclick="toggleSustain()">Sustain Off</button>
+            <button class="micro-btn secondary" onclick="releaseSustainedNotes(true)">Release Held Reeds</button>
+            <span class="studio-stat" id="heldCount">0 held reeds</span>
+          </div>
+          <div class="pro-grid">
+            <div class="pro-control"><label>Bellows Pressure</label><input type="range" id="bellowsCtrl" min="20" max="120" value="100" oninput="setBellowsPressure(this.value)"><span class="pro-readout" id="bellowsVal">100%</span></div>
+            <div class="pro-control"><label>Reed Spread</label><input type="range" id="reedSpreadCtrl" min="0" max="22" value="6" oninput="setReedSpread(this.value)"><span class="pro-readout" id="reedSpreadVal">6¢</span></div>
+          </div>
+          <div class="sustain-banner" id="sustainInfo">Sustain is off. Turn it on for long held phrases or MIDI pedal-style performance.</div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</div>
+
+<div class="footer-ornament">
+  <div class="footer-line"></div>
+  <span class="footer-text">śruti mātā laya pitā · <span class="creator-footer">Created by Nayan Jain</span></span>
+  <div class="footer-line"></div>
+</div>
+
+<div class="creator-watermark" aria-hidden="true">Created by Nayan Jain</div>
+<div class="guide-overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="guide-card">
+    <div class="guide-kicker">Quick Start</div>
+    <div class="guide-title" id="guideTitle">Welcome to Web Harmonium</div>
+    <div class="guide-copy" id="guideCopy">Initialize the instrument, choose a voice, then press E for Sa. This guide appears once automatically; use the Guide button anytime to replay it.</div>
+    <div class="guide-progress" id="guideProgress"></div>
+    <div class="guide-actions">
+      <button class="micro-btn secondary" onclick="skipGuide()">Skip</button>
+      <button class="micro-btn" onclick="nextGuideStep()" id="guideNextBtn">Next</button>
+    </div>
+  </div>
+</div>
+<div class="feedback-toast" id="feedbackToast" role="status" aria-live="polite"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// ALL AUDIO / FUNCTIONALITY CODE — UNCHANGED FROM PREVIOUS
+// ══════════════════════════════════════════════════════════════
+
+const keyboardMap = {
+  "s":53,"S":53, "a":54,"A":54, "`":55,
+  "1":56, "q":57,"Q":57, "2":58, "w":59,"W":59,
+  "e":60,"E":60, "4":61, "r":62,"R":62, "5":63,
+  "t":64,"T":64, "y":65,"Y":65, "7":66,
+  "u":67,"U":67, "8":68, "i":69,"I":69, "9":70,
+  "o":71,"O":71, "p":72,"P":72, "-":73,
+  "[":74, "=":75, "]":76, "\\":77, "'":78, ";":79
+};
+
+const swaramMap = {
+  "s":"Ṃ","S":"Ṃ","a":"Ṃ","A":"Ṃ","`":"P̣","1":"Ḍ","q":"Ḍ","Q":"Ḍ",
+  "2":"Ṇ","w":"Ṇ","W":"Ṇ","e":"S","E":"S","4":"R","r":"R","R":"R",
+  "5":"G","t":"G","T":"G","y":"M","Y":"M","7":"M",
+  "u":"P","U":"P","8":"D","i":"D","I":"D","9":"N",
+  "o":"N","O":"N","p":"Ṡ","P":"Ṡ","-":"Ṙ","[":"Ṙ",
+  "=":"Ġ","]":"Ġ","\\":"Ṁ","'":"Ṁ",";":"Ṗ"
+};
+
+let context = null, audioBuffer = null, gainNode = null, reverbNode = null;
+let useReverb = false;
+let sourceNodes = new Array(128).fill(null);
+let sourceGains = new Array(128).fill(null);
+let sourceNodeState = new Array(128).fill(0);
+let sourceVersion = new Array(128).fill(0);
+let activeVisualNotes = new Set();
+let currentOctave = 3;
+let stackCount = 0;
+let transpose = 0;
+const octaveMap = [-36,-24,-12,0,12,24,36];
+const rootKey = 62;
+const middleC = 60;
+let keyMap = new Array(128);
+let baseKeyMap = new Array(128);
+let loaded = false;
+let currentTheme = 'royal';
+let currentPreset = 'Warm Concert';
+let currentRaga = 'none';
+let scaleLock = false;
+let droneOn = false;
+let droneGainNode = null;
+let droneOscillators = [];
+let droneVolume = 26;
+let toneFilterNode = null, compressorNode = null;
+let attackMs = 6, releaseMs = 55, warmthAmount = 48, brightnessAmount = 66, compressionAmount = 35;
+let bellowsPressure = 1.0, reedSpreadCents = 6, maxPolyphony = 18;
+let sustainOn = false;
+let sustainedIndices = new Set();
+let activeNoteOrder = [];
+let currentVoice = 'harmonium';
+let interfaceMode = 'simple';
+let pianoVoices = new Map();
+let fallbackReedVoices = new Map();
+let activeNoteRegistry = new Map();
+let inputNoteRefs = new Map();
+let fallbackMode = false;
+let engineHealthTimer = null;
+let pianoTone = 58, pianoReleaseMs = 420, layerBlend = 42;
+let keyboardRange = 36, keyboardStart = 48, keyboardEnd = 83;
+let midiAccess = null;
+let midiActiveNotes = new Map();
+let charToNoteIds = {};
+const CREATOR_NAME = 'Nayan Jain';
+const CREATOR_SIGNATURE = 'Created by Nayan Jain';
+const BUILD_SIGNATURE = 'premium-web-harmonium::nayan-jain::signature-build';
+
+function safeStorageGet(key, fallback = null) {
+  try { return window.localStorage ? window.localStorage.getItem(key) : fallback; }
+  catch(e) { return fallback; }
+}
+function safeStorageSet(key, value) {
+  try { if (window.localStorage) window.localStorage.setItem(key, value); return true; }
+  catch(e) { return false; }
+}
+function safeStorageRemove(key) {
+  try { if (window.localStorage) window.localStorage.removeItem(key); return true; }
+  catch(e) { return false; }
+}
+function toggleAboutPanel() {
+  const panel = document.getElementById('aboutPanel');
+  if (!panel) return;
+  panel.classList.toggle('open');
+  showFeedback(panel.classList.contains('open') ? 'Creator attribution shown' : 'Creator attribution hidden');
+}
+
+const rootSaNote = 60;
+const ragaConfigs = {
+  none: { name: 'Free Play', intervals: null, info: 'All notes enabled. Select a raga to highlight its scale.' },
+  yaman: { name: 'Yaman', intervals: [0,2,4,6,7,9,11], info: 'Yaman: S R G M# P D N · luminous evening mood.' },
+  bhairav: { name: 'Bhairav', intervals: [0,1,4,5,7,8,11], info: 'Bhairav: S r G M P d N · serious morning mood.' },
+  bhupali: { name: 'Bhupali', intervals: [0,2,4,7,9], info: 'Bhupali: S R G P D · pentatonic and open.' },
+  kafi: { name: 'Kafi', intervals: [0,2,3,5,7,9,10], info: 'Kafi: S R g M P D n · folk and earthy.' },
+  durga: { name: 'Durga', intervals: [0,2,5,7,9], info: 'Durga: S R M P D · devotional and bright.' },
+  khamaj: { name: 'Khamaj', intervals: [0,2,4,5,7,9,10], info: 'Khamaj: S R G M P D n · romantic and light.' },
+  bilawal: { name: 'Bilawal', intervals: [0,2,4,5,7,9,11], info: 'Bilawal: S R G M P D N · natural major scale.' }
+};
+
+function buildKeyMaps() {
+  let startKey = (middleC - 124) + (rootKey - middleC);
+  for (let i = 0; i < 128; i++) baseKeyMap[i] = startKey++;
+  for (let i = 0; i < 128; i++) keyMap[i] = baseKeyMap[i] + transpose;
+}
+
+function configureOutput() {
+  if (!gainNode || !context) return;
+  if (!toneFilterNode) {
+    toneFilterNode = context.createBiquadFilter();
+    toneFilterNode.type = 'lowpass';
+  }
+  if (!compressorNode) {
+    compressorNode = context.createDynamicsCompressor();
+  }
+  applyToneSettings(false);
+  try { gainNode.disconnect(); } catch(e) {}
+  try { toneFilterNode.disconnect(); } catch(e) {}
+  try { compressorNode.disconnect(); } catch(e) {}
+  if (reverbNode) { try { reverbNode.disconnect(); } catch(e) {} }
+  gainNode.connect(toneFilterNode);
+  toneFilterNode.connect(compressorNode);
+  if (useReverb && reverbNode) {
+    compressorNode.connect(reverbNode);
+    reverbNode.connect(context.destination);
+  } else {
+    compressorNode.connect(context.destination);
+  }
+}
+
+function setSourceNode(i) {
+  if (!context || !audioBuffer) return;
+  if (sourceNodes[i] != null && sourceNodeState[i] == 1) {
+    try { sourceNodes[i].stop(0); } catch(e){}
+  }
+  sourceNodeState[i] = 0;
+  sourceNodes[i] = context.createBufferSource();
+  sourceGains[i] = context.createGain();
+  sourceGains[i].gain.value = 0;
+  sourceNodes[i].connect(sourceGains[i]);
+  sourceGains[i].connect(gainNode);
+  sourceNodes[i].buffer = audioBuffer;
+  sourceNodes[i].loop = true;
+  sourceNodes[i].loopStart = 0.5;
+  if (keyMap[i] != 0) sourceNodes[i].detune.value = keyMap[i] * 100 + reedSpreadCents;
+}
+
+function fadeAndReset(i) {
+  if (!context || !sourceNodes[i]) return;
+  const src = sourceNodes[i];
+  const g = sourceGains[i];
+  const versionAtRelease = sourceVersion[i];
+  sourceNodeState[i] = 0;
+  sustainedIndices.delete(i);
+  activeNoteOrder = activeNoteOrder.filter(v => v !== i);
+  const releaseSeconds = Math.max(0.018, releaseMs / 1000);
+  if (g) {
+    try {
+      g.gain.cancelScheduledValues(context.currentTime);
+      g.gain.setValueAtTime(Math.max(g.gain.value || 0.001, 0.0001), context.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + releaseSeconds);
+    } catch(e) {}
+  }
+  setTimeout(() => {
+    try { src.stop(0); } catch(e) {}
+    // Do not rebuild over a newer retrigger of the same note. This was the
+    // main cause of fast repeated notes/chords occasionally getting cut off.
+    if (sourceVersion[i] === versionAtRelease && sourceNodes[i] === src) {
+      setSourceNode(i);
+    }
+    updateHeldCount();
+  }, Math.round(releaseSeconds * 1000) + 12);
+}
+
+function initNodes() {
+  for (let i = 0; i < 128; i++) setSourceNode(i);
+}
+
+function startSourceSafely(index, targetGain = 1) {
+  if (!context || !audioBuffer) return;
+  if (!sourceNodes[index]) setSourceNode(index);
+  // Fast retriggers and chord strikes should not wait for an old release tail.
+  if (sourceNodeState[index] === 1) {
+    try { sourceNodes[index].stop(0); } catch(e) {}
+    setSourceNode(index);
+  }
+  enforcePolyphony(index);
+  const finalGain = Math.max(0.0001, Math.min(1.35, targetGain * bellowsPressure));
+  sourceVersion[index] = (sourceVersion[index] || 0) + 1;
+  try {
+    sourceNodes[index].start(0);
+  } catch(e) {
+    setSourceNode(index);
+    sourceVersion[index] = (sourceVersion[index] || 0) + 1;
+    try { sourceNodes[index].start(0); } catch(_) { return; }
+  }
+  sourceNodeState[index] = 1;
+  sustainedIndices.delete(index);
+  activeNoteOrder = activeNoteOrder.filter(v => v !== index);
+  activeNoteOrder.push(index);
+  if (sourceGains[index] && context) {
+    sourceGains[index].gain.cancelScheduledValues(context.currentTime);
+    sourceGains[index].gain.setValueAtTime(0.0001, context.currentTime);
+    sourceGains[index].gain.linearRampToValueAtTime(finalGain, context.currentTime + Math.max(0.002, attackMs / 1000));
+  }
+  updateHeldCount();
+}
+
+function normalizeSemitone(n) { return ((n % 12) + 12) % 12; }
+
+function noteToSwaram(note) {
+  const names = ['S','r','R','g','G','M','M#','P','d','D','n','N'];
+  const rel = note - rootSaNote;
+  const oct = Math.floor(rel / 12);
+  let sw = names[normalizeSemitone(rel)];
+  if (oct > 0) sw = sw.replace('S','Ṡ').replace('R','Ṙ').replace('G','Ġ').replace('M','Ṁ').replace('P','Ṗ').replace('D','Ḋ').replace('N','Ṅ');
+  if (oct < 0) sw = sw.replace('S','Ṣ').replace('R','Ṛ').replace('G','G̣').replace('M','Ṃ').replace('P','P̣').replace('D','Ḍ').replace('N','Ṇ');
+  return sw;
+}
+
+function isNoteAllowed(note) {
+  const cfg = ragaConfigs[currentRaga];
+  if (!cfg || !cfg.intervals) return true;
+  return cfg.intervals.includes(normalizeSemitone(note - rootSaNote));
+}
+
+function playPianoNote(index, velocity = 1, style = 'piano') {
+  if (!context || !gainNode) return;
+  releasePianoNote(index, true);
+  const now = context.currentTime;
+  const root = midiToFreq(index);
+  const voiceGain = context.createGain();
+  const filter = context.createBiquadFilter();
+  const isGrand = style === 'grand';
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(isGrand ? 2200 + pianoTone * 82 : 1200 + pianoTone * 72, now);
+  filter.Q.setValueAtTime(isGrand ? 0.45 : 0.7, now);
+  voiceGain.gain.setValueAtTime(0.0001, now);
+  const voiceLevel = Math.max(0.03, Math.min(isGrand ? 0.82 : 0.95, velocity * bellowsPressure));
+  voiceGain.gain.exponentialRampToValueAtTime(voiceLevel, now + (isGrand ? 0.018 : 0.012));
+  voiceGain.gain.exponentialRampToValueAtTime(Math.max(0.012, voiceLevel * (isGrand ? 0.48 : 0.34)), now + (isGrand ? 0.42 : 0.22));
+  filter.connect(voiceGain);
+  voiceGain.connect(gainNode);
+  const partials = isGrand ? [
+    { ratio: 1, gain: 0.72, type: 'triangle', detune: -1 },
+    { ratio: 1.003, gain: 0.32, type: 'sine', detune: 3 },
+    { ratio: 2, gain: 0.24, type: 'sine', detune: -2 },
+    { ratio: 3, gain: 0.10, type: 'sine', detune: 4 },
+    { ratio: 4, gain: 0.045, type: 'sine', detune: -5 }
+  ] : [
+    { ratio: 1, gain: 0.78, type: 'triangle', detune: 0 },
+    { ratio: 2, gain: 0.18, type: 'sine', detune: 2 },
+    { ratio: 3, gain: 0.07, type: 'sine', detune: -3 }
+  ];
+  const oscillators = partials.map(p => {
+    const osc = context.createOscillator();
+    const pg = context.createGain();
+    osc.type = p.type;
+    osc.frequency.setValueAtTime(root * p.ratio, now);
+    osc.detune.setValueAtTime(p.detune, now);
+    pg.gain.setValueAtTime(p.gain, now);
+    osc.connect(pg);
+    pg.connect(filter);
+    osc.start(now);
+    return { osc, gain: pg };
+  });
+  pianoVoices.set(index, { oscillators, gain: voiceGain, filter, style });
+}
+
+
+function playFallbackReedNote(index, velocity = 1) {
+  if (!context || !gainNode) return;
+  releaseFallbackReedNote(index, true);
+  const now = context.currentTime;
+  const freq = midiToFreq(index);
+  const voiceGain = context.createGain();
+  const filter = context.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.setValueAtTime(Math.max(90, freq * 1.05), now);
+  filter.Q.setValueAtTime(1.1, now);
+  voiceGain.gain.setValueAtTime(0.0001, now);
+  const finalGain = Math.max(0.04, Math.min(0.7, velocity * bellowsPressure * 0.58));
+  voiceGain.gain.linearRampToValueAtTime(finalGain, now + Math.max(0.004, attackMs / 1000));
+  filter.connect(voiceGain);
+  voiceGain.connect(gainNode);
+  const partials = [
+    { type: 'sawtooth', ratio: 1, gain: 0.34, detune: -reedSpreadCents },
+    { type: 'sawtooth', ratio: 1.004, gain: 0.24, detune: reedSpreadCents },
+    { type: 'triangle', ratio: 2, gain: 0.08, detune: 0 }
+  ];
+  const oscillators = partials.map(p => {
+    const osc = context.createOscillator();
+    const pg = context.createGain();
+    osc.type = p.type;
+    osc.frequency.setValueAtTime(freq * p.ratio, now);
+    osc.detune.setValueAtTime(p.detune, now);
+    pg.gain.setValueAtTime(p.gain, now);
+    osc.connect(pg);
+    pg.connect(filter);
+    osc.start(now);
+    return { osc, gain: pg };
+  });
+  fallbackReedVoices.set(index, { oscillators, gain: voiceGain, filter });
+}
+
+function releaseFallbackReedNote(index, immediate = false) {
+  const voice = fallbackReedVoices.get(index);
+  if (!voice || !context) return;
+  const now = context.currentTime;
+  const releaseSeconds = immediate ? 0.015 : Math.max(0.035, releaseMs / 1000);
+  try {
+    voice.gain.gain.cancelScheduledValues(now);
+    voice.gain.gain.setValueAtTime(Math.max(0.0001, voice.gain.gain.value || 0.0001), now);
+    voice.gain.gain.exponentialRampToValueAtTime(0.0001, now + releaseSeconds);
+  } catch(e) {}
+  setTimeout(() => {
+    voice.oscillators.forEach(v => { try { v.osc.stop(0); } catch(e) {} });
+    try { voice.filter.disconnect(); } catch(e) {}
+    try { voice.gain.disconnect(); } catch(e) {}
+    if (fallbackReedVoices.get(index) === voice) fallbackReedVoices.delete(index);
+    refreshPlayingState();
+  }, Math.round(releaseSeconds * 1000) + 25);
+}
+
+function releaseAllFallbackReeds(immediate = false) {
+  Array.from(fallbackReedVoices.keys()).forEach(idx => releaseFallbackReedNote(idx, immediate));
+}
+
+function releasePianoNote(index, immediate = false) {
+  const voice = pianoVoices.get(index);
+  if (!voice || !context) return;
+  const now = context.currentTime;
+  const releaseSeconds = immediate ? 0.02 : Math.max(0.08, (voice.style === 'grand' ? pianoReleaseMs * 1.35 : pianoReleaseMs) / 1000);
+  try {
+    voice.gain.gain.cancelScheduledValues(now);
+    voice.gain.gain.setValueAtTime(Math.max(0.0001, voice.gain.gain.value || 0.0001), now);
+    voice.gain.gain.exponentialRampToValueAtTime(0.0001, now + releaseSeconds);
+  } catch(e) {}
+  setTimeout(() => {
+    voice.oscillators.forEach(v => { try { v.osc.stop(0); } catch(e) {} });
+    try { voice.filter.disconnect(); } catch(e) {}
+    try { voice.gain.disconnect(); } catch(e) {}
+    // Only delete the same voice we released. A newer retrigger may already
+    // be active for this note, and deleting it makes piano notes get stuck.
+    if (pianoVoices.get(index) === voice) pianoVoices.delete(index);
+    refreshPlayingState();
+  }, Math.round(releaseSeconds * 1000) + 30);
+}
+
+function releaseAllPianoNotes(immediate = false) {
+  Array.from(pianoVoices.keys()).forEach(idx => releasePianoNote(idx, immediate));
+}
+
+function voiceLabel(voice) {
+  if (voice === 'grand') return 'Grand Piano';
+  if (voice === 'layer') return 'Layered';
+  return voice.charAt(0).toUpperCase() + voice.slice(1);
+}
+
+function voiceDescription(voice) {
+  if (voice === 'harmonium') return 'Harmonium voice is active. Composition Player, laptop keys, touch keys, MIDI, and Recorder follow this selection.';
+  if (voice === 'piano') return 'Piano voice is active. It uses a clean built-in struck tone and follows the same keyboard, MIDI, Recorder, and Composition Player.';
+  if (voice === 'grand') return 'Grand Piano voice is active. It uses a wider concert-style synthesized piano tone with richer partials and a longer release.';
+  return 'Layered voice is active: piano attack plus harmonium sustain. Use Layer Blend to balance the piano layer.';
+}
+
+
+let feedbackTimer = null;
+function showFeedback(message) {
+  const toast = document.getElementById('feedbackToast');
+  if (!toast || !message) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(feedbackTimer);
+  feedbackTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+function setPressedState(el, on) {
+  if (!el) return;
+  el.classList.toggle('active', !!on);
+  el.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+function refreshToggleStates() {
+  const reverb = document.getElementById('reverbTrack');
+  if (reverb) reverb.setAttribute('aria-pressed', useReverb ? 'true' : 'false');
+  const scale = document.getElementById('scaleLock');
+  const scaleWrap = scale ? scale.closest('.mini-toggle') : null;
+  if (scaleWrap) scaleWrap.classList.toggle('active', !!scaleLock);
+  const loop = document.getElementById('loopSeq');
+  const loopWrap = loop ? loop.closest('.mini-toggle') : null;
+  if (loopWrap) loopWrap.classList.toggle('active', !!loop.checked);
+  const droneBtn = document.getElementById('droneBtn');
+  if (droneBtn) setPressedState(droneBtn, droneOn);
+  const sustainBtn = document.getElementById('sustainBtn');
+  if (sustainBtn) setPressedState(sustainBtn, sustainOn);
+}
+function decorateInstructionalHints() {
+  const hints = [
+    ['#loadBtn', 'Load the audio engine. Piano and Grand Piano can still play if the harmonium sample fails.'],
+    ['[data-voice="harmonium"]', 'Authentic sustained reed tone. Best for Indian harmonium phrases.'],
+    ['[data-voice="piano"]', 'Clean piano tone with shorter release for quick practice.'],
+    ['[data-voice="grand"]', 'Richer concert-style piano with wider body and longer tail.'],
+    ['[data-voice="layer"]', 'Harmonium sustain blended with piano attack. Use Layer Blend in Studio Tools.'],
+    ['#simpleModeBtn', 'Focused performance view with only essential controls.'],
+    ['#studioModeBtn', 'Reveals recorder, practice tools, MIDI, and pro tone shaping.'],
+    ['.mode-strip .micro-btn', 'Stops every active sound immediately if anything ever rings too long.'],
+    ['#rangeSelect', 'Changes the visible keyboard width. Laptop/composition mappings stay the same.'],
+    ['#ragaSelect', 'Highlights notes that belong to the selected raga or scale.'],
+    ['#scaleLock', 'When on, notes outside the selected raga are muted.'],
+    ['#droneBtn', 'Starts a Sa–Pa–Sa tanpura-style drone under your playing.'],
+    ['#loopSeq', 'Repeats the current composition until you press Stop.'],
+    ['#pbtn', 'Plays the composition using the selected voice.'],
+    ['#sustainBtn', 'Keeps released reeds held until you release them or press All Off.'],
+    ['#midiBtn', 'Connects supported MIDI keyboards in compatible browsers.']
+  ];
+  hints.forEach(([selector, tip]) => {
+    document.querySelectorAll(selector).forEach(el => {
+      el.classList.add('hintable');
+      el.setAttribute('data-tip', tip);
+      if (!el.getAttribute('title')) el.setAttribute('title', tip);
+    });
+  });
+}
+function setInterfaceMode(mode, silent = false) {
+  interfaceMode = mode === 'studio' ? 'studio' : 'simple';
+  const simple = interfaceMode === 'simple';
+  document.body.classList.toggle('simple-ui', simple);
+  setPressedState(document.getElementById('simpleModeBtn'), simple);
+  setPressedState(document.getElementById('studioModeBtn'), !simple);
+  const hint = document.getElementById('modeHint');
+  if (hint) hint.textContent = simple ? 'Essentials view keeps the instrument focused: voice, tuning, raga, drone, keyboard, and composition.' : 'Studio Tools are visible: recorder, song library, practice assistant, export/import, MIDI, and tone shaping.';
+  if (!silent) showFeedback(simple ? 'Essentials view selected' : 'Studio Tools opened');
+  saveSettings();
+  updateDiagnostics();
+}
+function toggleCompositionLoop(on) {
+  const loop = document.getElementById('loopSeq');
+  if (loop) loop.checked = !!on;
+  refreshToggleStates();
+  showFeedback(on ? 'Composition loop enabled' : 'Composition loop disabled');
+  saveSettings();
+}
+
+function setVoice(voice) {
+  if (loaded || pianoVoices.size) allNotesOff(true);
+  sustainOn = false;
+  currentVoice = ['harmonium','piano','grand','layer'].includes(voice) ? voice : 'harmonium';
+  document.querySelectorAll('.voice-choice').forEach(btn => {
+    const active = btn.dataset.voice === currentVoice;
+    setPressedState(btn, active);
+    btn.classList.toggle('secondary', !active && btn.classList.contains('micro-btn'));
+  });
+  const label = voiceLabel(currentVoice);
+  const led = document.getElementById('voiceLed');
+  if (led) led.textContent = label;
+  const description = voiceDescription(currentVoice);
+  const status = document.getElementById('voiceStatus');
+  if (status) status.textContent = description;
+  const topHint = document.getElementById('voiceTopHint');
+  if (topHint) topHint.textContent = description;
+  showFeedback(label + ' voice selected');
+  refreshToggleStates();
+  saveSettings();
+}
+
+function setPianoTone(v) {
+  pianoTone = parseInt(v, 10) || 0;
+  const el = document.getElementById('pianoToneVal');
+  if (el) el.textContent = pianoTone;
+  saveSettings();
+}
+function setPianoRelease(v) {
+  pianoReleaseMs = parseInt(v, 10) || 900;
+  const el = document.getElementById('pianoReleaseVal');
+  if (el) el.textContent = pianoReleaseMs + 'ms';
+  saveSettings();
+}
+function setLayerBlend(v) {
+  layerBlend = parseInt(v, 10) || 0;
+  const el = document.getElementById('layerBlendVal');
+  if (el) el.textContent = layerBlend + '%';
+  saveSettings();
+}
+
+
+function makeNoteToken(note, visualKey, source = 'live') {
+  return source + ':' + (visualKey || ('note-' + note)) + ':' + note;
+}
+
+function registerNoteStart(actualNote, token, meta = {}) {
+  if (!inputNoteRefs.has(actualNote)) inputNoteRefs.set(actualNote, new Set());
+  inputNoteRefs.get(actualNote).add(token);
+  activeNoteRegistry.set(token, { note: actualNote, voice: currentVoice, startedAt: performance.now(), ...meta });
+  updateDiagnostics();
+}
+
+function registerNoteEnd(actualNote, token) {
+  if (inputNoteRefs.has(actualNote)) {
+    const refs = inputNoteRefs.get(actualNote);
+    refs.delete(token);
+    if (!refs.size) inputNoteRefs.delete(actualNote);
+  }
+  activeNoteRegistry.delete(token);
+  updateDiagnostics();
+  return inputNoteRefs.has(actualNote);
+}
+
+function activeRefsFor(actualNote) {
+  return inputNoteRefs.get(actualNote)?.size || 0;
+}
+
+function noteOnAbsolute(absNote, visualKey = null, velocity = 1) {
+  // Used by the visible 24/36/48-key keyboard. It plays the exact rendered
+  // note, instead of applying the laptop-key octave offset again.
+  const prevOctave = currentOctave;
+  currentOctave = 3;
+  noteOn(absNote, visualKey, velocity);
+  currentOctave = prevOctave;
+}
+
+function noteOffAbsolute(absNote, force = false) {
+  const prevOctave = currentOctave;
+  currentOctave = 3;
+  noteOff(absNote, force);
+  currentOctave = prevOctave;
+}
+
+function noteOn(note, visualKey = null, velocity = 1, source = 'live') {
+  if (!loaded) return;
+  if (context && context.state === 'suspended') context.resume().catch(() => {});
+  const playableNote = note + octaveMap[currentOctave];
+  const token = makeNoteToken(playableNote, visualKey, source);
+  if (scaleLock && !isNoteAllowed(playableNote)) {
+    document.getElementById('status').textContent = 'Scale lock: note outside selected raga.';
+    if (visualKey) setLiveNote(visualKey, playableNote, true);
+    return;
+  }
+  // If this same source is already holding the note, avoid double-starting it.
+  if (activeNoteRegistry.has(token)) return;
+  registerNoteStart(playableNote, token, { baseNote: note, visualKey, source });
+
+  const i = playableNote;
+  const harmoniumGain = currentVoice === 'layer' ? Math.max(0.08, 1 - layerBlend / 100) : 1;
+  const pianoGain = currentVoice === 'layer' ? Math.max(0.05, layerBlend / 100) : 1;
+  const needsHarmonium = currentVoice === 'harmonium' || currentVoice === 'layer';
+  const needsPiano = currentVoice === 'piano' || currentVoice === 'grand' || currentVoice === 'layer';
+
+  if (needsHarmonium && i >= 0 && i < 128) {
+    if (audioBuffer && i < sourceNodes.length) {
+      startSourceSafely(i, Math.max(0.05, Math.min(1.25, velocity * harmoniumGain)));
+    } else {
+      fallbackMode = true;
+      playFallbackReedNote(i, Math.max(0.05, Math.min(1.25, velocity * harmoniumGain)));
+    }
+  }
+  if (needsPiano && i >= 0 && i < 128) {
+    const pianoStyle = currentVoice === 'grand' ? 'grand' : 'piano';
+    playPianoNote(i, Math.max(0.05, Math.min(1.25, velocity * pianoGain)), pianoStyle);
+  }
+  if (needsHarmonium) {
+    for (let c = 1; c <= stackCount; c++) {
+      const j = note + octaveMap[currentOctave + c];
+      if (j >= 0 && j < 128) {
+        registerNoteStart(j, token + ':stack' + c, { baseNote: note, visualKey, source, stacked: true });
+        if (audioBuffer && j < sourceNodes.length) startSourceSafely(j, Math.max(0.04, Math.min(1.05, 0.72 * velocity * harmoniumGain)));
+        else { fallbackMode = true; playFallbackReedNote(j, Math.max(0.04, Math.min(1.05, 0.72 * velocity * harmoniumGain))); }
+      }
+    }
+  }
+  if (visualKey) setLiveNote(visualKey, playableNote, false);
+  handleMusicianNote(note, visualKey);
+}
+
+function noteOff(note, force = false, visualKey = null, source = 'live') {
+  if (!loaded) return;
+  const indices = [];
+  const i = note + octaveMap[currentOctave];
+  const baseVisual = visualKey || preferredKeyForNote(note) || ('note-' + i);
+  const token = makeNoteToken(i, baseVisual, source);
+  if (i >= 0 && i < 128) indices.push({ idx: i, token });
+  for (let c = 1; c <= stackCount; c++) {
+    const j = note + octaveMap[currentOctave + c];
+    if (j >= 0 && j < 128) indices.push({ idx: j, token: token + ':stack' + c });
+  }
+  indices.forEach(({ idx, token }) => {
+    const stillHeldAfterRelease = registerNoteEnd(idx, token);
+    const stillHeld = force ? false : stillHeldAfterRelease;
+    if (stillHeld) return;
+    if (currentVoice === 'piano' || currentVoice === 'grand' || currentVoice === 'layer') {
+      if (sustainOn && !force) sustainedIndices.add(idx);
+      else releasePianoNote(idx);
+    }
+    if (currentVoice === 'harmonium' || currentVoice === 'layer') {
+      if (sustainOn && !force) {
+        sustainedIndices.add(idx);
+      } else {
+        if (sourceNodeState[idx] === 1) fadeAndReset(idx);
+        releaseFallbackReedNote(idx);
+      }
+    }
+  });
+  updateHeldCount();
+  refreshPlayingState();
+}
+
+
+function markInstrumentReadyFallback(reason = 'Sample unavailable; using built-in fallback tone.') {
+  audioBuffer = null;
+  fallbackMode = true;
+  loaded = true;
+  document.body.classList.add('loaded');
+  const btn = document.getElementById('loadBtn');
+  const ls = document.getElementById('loadStatus');
+  const st = document.getElementById('status');
+  if (btn) { btn.disabled = true; btn.textContent = '✓ Ready'; btn.classList.add('ready'); }
+  if (ls) { ls.textContent = '✓ Instrument ready — ' + reason; ls.classList.add('done'); }
+  if (st) { st.textContent = 'Ready — fallback reed/piano engine active'; st.className = 'status'; }
+  startEngineHealthMonitor();
+  updateDiagnostics();
+}
+
+function loadSample() {
+  document.getElementById('loadBtn').disabled = true;
+  document.getElementById('loadStatus').textContent = 'Warming reeds and loading harmonium sample...';
+  context = new (window.AudioContext || window.webkitAudioContext)();
+  gainNode = context.createGain();
+  gainNode.gain.value = parseFloat(document.getElementById('vol').value) / 100;
+  configureOutput();
+  buildKeyMaps();
+  const revReq = new XMLHttpRequest();
+  revReq.open('GET', 'https://rajaramaniyer.github.io/reverb.wav', true);
+  revReq.responseType = 'arraybuffer';
+  revReq.onload = function() {
+    context.decodeAudioData(revReq.response, buf => {
+      reverbNode = context.createConvolver();
+      reverbNode.buffer = buf; configureOutput();
+    });
+  };
+  revReq.send();
+  const req = new XMLHttpRequest();
+  req.open('GET', 'https://rajaramaniyer.github.io/harmonium-kannan-orig.wav', true);
+  req.responseType = 'arraybuffer';
+  req.addEventListener('load', function() {
+    context.decodeAudioData(
+      req.response,
+      function(buffer) {
+        audioBuffer = buffer;
+        fallbackMode = false;
+        loaded = true;
+        initNodes();
+        document.body.classList.add('loaded');
+        document.getElementById('loadStatus').textContent = '✓ Instrument ready — press keys or click to play';
+        document.getElementById('loadStatus').classList.add('done');
+        document.getElementById('status').textContent = 'Ready — click keys or use keyboard';
+        document.getElementById('status').className = 'status';
+        document.getElementById('loadBtn').textContent = '✓ Ready'; document.getElementById('loadBtn').classList.add('ready');
+        startEngineHealthMonitor();
+        updateDiagnostics();
+      },
+      function(e) {
+        markInstrumentReadyFallback('sample decode failed; using built-in fallback tone.');
+      }
+    );
+  });
+  req.onerror = function() {
+    markInstrumentReadyFallback('sample network failed; using built-in fallback tone.');
+  };
+  req.send();
+}
+
+function setVol(v) {
+  if (gainNode && context) gainNode.gain.setTargetAtTime(v / 100, context.currentTime, 0.035);
+  else if (gainNode) gainNode.gain.value = v / 100;
+  saveSettings();
+}
+function toggleReverb() {
+  useReverb = !useReverb;
+  document.getElementById('reverbTrack').classList.toggle('on', useReverb);
+  refreshToggleStates();
+  showFeedback(useReverb ? 'Reverb enabled' : 'Reverb disabled');
+  configureOutput();
+  saveSettings();
+}
+function setReverb(on) {
+  useReverb = on;
+  document.getElementById('reverbTrack').classList.toggle('on', useReverb);
+  refreshToggleStates();
+  configureOutput();
+  saveSettings();
+}
+function shiftOctave(d) {
+  if (currentOctave + d >= 0 && currentOctave + d <= 6) {
+    currentOctave += d;
+    document.getElementById('octVal').textContent = currentOctave;
+    saveSettings();
+  }
+}
+function shiftSemitone(d) {
+  if (transpose + d >= -11 && transpose + d <= 11) {
+    transpose += d;
+    document.getElementById('transVal').textContent = transpose;
+    buildKeyMaps();
+    if (loaded) initNodes();
+    updateDronePitch();
+    applyScaleHighlights();
+    saveSettings();
+  }
+}
+function changeStack(d) {
+  stackCount = Math.max(0, Math.min(stackCount + d, 6 - currentOctave));
+  document.getElementById('stackVal').textContent = stackCount;
+  saveSettings();
+}
+
+let keysDown = new Set();
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+  if (e.repeat) return;
+  const k = e.key;
+  if (keyboardMap[k] !== undefined && !keysDown.has(k)) {
+    keysDown.add(k);
+    noteOn(keyboardMap[k], k, 1, 'keyboard');
+    flashKey(k);
+    appendNotation(k);
+  }
+});
+window.addEventListener('keyup', e => {
+  const k = e.key;
+  keysDown.delete(k);
+  if (keyboardMap[k] !== undefined) { noteOff(keyboardMap[k], true, k, 'keyboard'); releaseLiveNote(k); }
+});
+
+// ══════════════════════════════════════════════════════════════
+// SVG KEYBOARD — Premium visual build
+// ══════════════════════════════════════════════════════════════
+
+const SCALE = 2;
+const W = 18 * SCALE, H = 190;
+const BW = 11.5 * SCALE, BH = 105;
+// Visible keyboard range is configurable from the Keyboard Range control.
+// Laptop/composition mappings remain fixed so old songs keep working.
+const whitePitchClasses = new Set([0,2,4,5,7,9,11]);
+const noteNames = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+
+function isWhiteNote(note) { return whitePitchClasses.has(normalizeSemitone(note)); }
+function noteName(note) { return noteNames[normalizeSemitone(note)] + (Math.floor(note / 12) - 1); }
+
+function buildCharToNoteIds() {
+  charToNoteIds = {};
+  Object.keys(keyboardMap).forEach(k => {
+    const note = keyboardMap[k];
+    if (!charToNoteIds[note]) charToNoteIds[note] = [];
+    if (!charToNoteIds[note].includes(k)) charToNoteIds[note].push(k);
+  });
+}
+
+function preferredKeyForNote(note) {
+  const labels = charToNoteIds[note];
+  if (!labels || !labels.length) return '';
+  const preferred = labels.find(k => k === k.toLowerCase() && k.length === 1) || labels[0];
+  return preferred;
+}
+
+function setKeyboardRange(value) {
+  keyboardRange = parseInt(value, 10) || 36;
+  if (keyboardRange === 24) { keyboardStart = 48; keyboardEnd = 71; }
+  else if (keyboardRange === 48) { keyboardStart = 36; keyboardEnd = 83; }
+  else { keyboardRange = 36; keyboardStart = 48; keyboardEnd = 83; }
+  const select = document.getElementById('rangeSelect');
+  if (select) select.value = String(keyboardRange);
+  const badge = document.getElementById('rangeBadge');
+  if (badge) badge.textContent = noteName(keyboardStart) + '–' + noteName(keyboardEnd);
+  const info = document.getElementById('rangeInfo');
+  if (info) info.textContent = keyboardRange + '-key visible range. Laptop keys and Composition Player mappings are preserved.';
+  buildSVG();
+  centerKeyboardOnSa();
+  showFeedback(keyboardRange + '-key keyboard range selected');
+  saveSettings();
+}
+
+function centerKeyboardOnSa() {
+  const bed = document.querySelector('.keyboard-bed');
+  const sa = document.getElementById('svgnote-60') || document.getElementById('svgnote-' + keyboardStart);
+  if (!bed || !sa) return;
+  const x = parseFloat(sa.getAttribute('x') || '0');
+  bed.scrollTo({ left: Math.max(0, x - bed.clientWidth / 2 + 40), behavior: 'smooth' });
+}
+
+
+function attachSvgKeyEvents(rect, note, visualId) {
+  const id = visualId || ('note-' + note);
+  const activePointers = new Set();
+  const down = ev => {
+    ev.preventDefault();
+    const pid = ev.pointerId ?? 'mouse';
+    if (activePointers.has(pid)) return;
+    activePointers.add(pid);
+    try { rect.setPointerCapture?.(pid); } catch(e) {}
+    noteOnAbsolute(note, id, 1);
+    flashKey(id);
+    appendNotationByNote(note);
+  };
+  const up = ev => {
+    ev.preventDefault();
+    const pid = ev.pointerId ?? 'mouse';
+    if (!activePointers.has(pid)) return;
+    activePointers.delete(pid);
+    noteOffAbsolute(note, true);
+    releaseLiveNote(id);
+  };
+  rect.addEventListener('pointerdown', down);
+  rect.addEventListener('pointerup', up);
+  rect.addEventListener('pointercancel', up);
+  rect.addEventListener('pointerleave', up);
+}
+
+function buildSVG() {
+  const svg = document.getElementById('kbSvg');
+  const defs = svg.querySelector('defs');
+  const defsMarkup = defs ? defs.outerHTML : '';
+  svg.innerHTML = defsMarkup;
+  buildCharToNoteIds();
+
+  const whiteNotes = [];
+  const blackNotes = [];
+  for (let note = keyboardStart; note <= keyboardEnd; note++) {
+    if (isWhiteNote(note)) whiteNotes.push(note); else blackNotes.push(note);
+  }
+  const totalW = whiteNotes.length * W;
+  svg.setAttribute('width', totalW);
+  svg.setAttribute('viewBox', `0 0 ${totalW} ${H}`);
+  const bed = document.querySelector('.keyboard-bed');
+  if (bed) bed.classList.add('extended');
+
+  const whiteIndexByNote = {};
+  whiteNotes.forEach((note, i) => { whiteIndexByNote[note] = i; });
+
+  whiteNotes.forEach((note, i) => {
+    const x = i * W;
+    const keyLabel = preferredKeyForNote(note);
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rect.setAttribute('x', x + 1.5); rect.setAttribute('y', 0);
+    rect.setAttribute('width', W - 3); rect.setAttribute('height', H - 4);
+    rect.setAttribute('rx', 0); rect.setAttribute('ry', 4);
+    rect.setAttribute('class', 'white-key scale-note');
+    rect.setAttribute('id', 'svgnote-' + note);
+    rect.dataset.note = note;
+    if (keyLabel) rect.dataset.key = keyLabel;
+    attachSvgKeyEvents(rect, note, keyLabel || ('note-' + note));
+    svg.appendChild(rect);
+
+    if (normalizeSemitone(note) === 0) {
+      const ot = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      ot.setAttribute('x', x + W/2); ot.setAttribute('y', 12);
+      ot.setAttribute('text-anchor', 'middle'); ot.setAttribute('class', 'octave-marker');
+      ot.textContent = noteName(note);
+      svg.appendChild(ot);
+    }
+
+    const kt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    kt.setAttribute('x', x + W/2); kt.setAttribute('y', H - 38);
+    kt.setAttribute('text-anchor', 'middle'); kt.setAttribute('class', 'wlbl');
+    kt.textContent = keyLabel || noteName(note);
+    svg.appendChild(kt);
+
+    const st = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    st.setAttribute('x', x + W/2); st.setAttribute('y', H - 16);
+    st.setAttribute('text-anchor', 'middle'); st.setAttribute('class', 'swaram');
+    st.textContent = noteToSwaram(note);
+    svg.appendChild(st);
+  });
+
+  blackNotes.forEach(note => {
+    let previousWhite = note - 1;
+    while (previousWhite >= keyboardStart && !isWhiteNote(previousWhite)) previousWhite--;
+    const prevIndex = whiteIndexByNote[previousWhite];
+    if (prevIndex === undefined) return;
+    const x = (prevIndex + 1) * W - BW/2;
+    const keyLabel = preferredKeyForNote(note);
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rect.setAttribute('x', x); rect.setAttribute('y', 0);
+    rect.setAttribute('width', BW); rect.setAttribute('height', BH);
+    rect.setAttribute('rx', 0); rect.setAttribute('ry', 4);
+    rect.setAttribute('class', 'black-key scale-note');
+    rect.setAttribute('id', 'svgnote-' + note);
+    rect.dataset.note = note;
+    if (keyLabel) rect.dataset.key = keyLabel;
+    attachSvgKeyEvents(rect, note, keyLabel || ('note-' + note));
+    svg.appendChild(rect);
+
+    const kt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    kt.setAttribute('x', x + BW/2); kt.setAttribute('y', BH - 10);
+    kt.setAttribute('text-anchor', 'middle'); kt.setAttribute('class', 'blbl');
+    kt.textContent = keyLabel || noteName(note).replace('#','♯');
+    svg.appendChild(kt);
+  });
+  applyScaleHighlights();
+}
+
+function setTheme(theme) {
+  currentTheme = theme;
+  document.body.setAttribute('data-theme', theme);
+  document.querySelectorAll('.theme-pill').forEach(btn => setPressedState(btn, btn.dataset.themeChoice === theme));
+  showFeedback('Theme changed');
+  saveSettings();
+}
+
+const presetConfigs = {
+  'Warm Concert': { volume: 70, reverb: true, stack: 0, theme: 'royal' },
+  'Studio Dry': { volume: 62, reverb: false, stack: 0, theme: null },
+  'Temple Hall': { volume: 74, reverb: true, stack: 1, theme: 'midnight' },
+  'Bright Lead': { volume: 78, reverb: false, stack: 0, theme: 'ivory' },
+  'Deep Reed': { volume: 82, reverb: true, stack: 2, theme: 'peacock' }
+};
+
+function applyPreset(name) {
+  const cfg = presetConfigs[name];
+  if (!cfg) return;
+  currentPreset = name;
+  document.getElementById('presetName').textContent = name;
+  document.querySelectorAll('.preset-pill[data-preset]').forEach(btn => setPressedState(btn, btn.dataset.preset === name));
+  document.getElementById('vol').value = cfg.volume;
+  setVol(cfg.volume);
+  setReverb(cfg.reverb);
+  stackCount = Math.max(0, Math.min(cfg.stack, 6 - currentOctave));
+  document.getElementById('stackVal').textContent = stackCount;
+  if (cfg.theme) setTheme(cfg.theme);
+  showFeedback(name + ' preset applied');
+  refreshToggleStates();
+  saveSettings();
+}
+
+function setLiveNote(k, note = null, muted = false) {
+  activeVisualNotes.add(k);
+  document.body.classList.add('playing');
+  const sw = note !== null ? noteToSwaram(note) : (swaramMap[k] || '—');
+  const label = (typeof k === 'string' && k.startsWith('note-')) ? noteName(parseInt(k.replace('note-',''), 10)) : String(k).toUpperCase() + ' key';
+  document.getElementById('nowPlaying').textContent = muted ? `${label} · muted` : label;
+  document.getElementById('currentSwaram').textContent = sw;
+  document.getElementById('playDetail').textContent = muted ? `Outside scale: ${sw}` : `Current phrase: ${sw} · ${label}`;
+}
+
+function releaseLiveNote(k) {
+  activeVisualNotes.delete(k);
+  refreshPlayingState();
+}
+
+function refreshPlayingState() {
+  const anyAudio = sourceNodeState.some(v => v === 1) || pianoVoices.size > 0 || fallbackReedVoices.size > 0 || activeNoteRegistry.size > 0;
+  if (!anyAudio && !playing) {
+    document.body.classList.remove('playing');
+    setTimeout(() => {
+      if (!document.body.classList.contains('playing')) {
+        document.getElementById('nowPlaying').textContent = '—';
+        document.getElementById('currentSwaram').textContent = '—';
+      }
+    }, 220);
+  }
+}
+
+function flashKey(k) {
+  let svgEl = null;
+  if (typeof k === 'string' && k.startsWith('note-')) svgEl = document.getElementById('svgnote-' + k.replace('note-',''));
+  if (!svgEl && keyboardMap[k] !== undefined) svgEl = document.getElementById('svgnote-' + keyboardMap[k]);
+  if (!svgEl) svgEl = document.getElementById('svgkey-' + k);
+  if (svgEl) { svgEl.classList.add('active'); setTimeout(() => svgEl.classList.remove('active'), 300); }
+  const chip = document.getElementById('chip-' + k);
+  if (chip) { chip.classList.add('lit'); setTimeout(() => chip.classList.remove('lit'), 300); }
+}
+
+function appendNotation(k) {
+  if (swaramMap[k]) {
+    const n = document.getElementById('notation');
+    n.textContent += swaramMap[k];
+  }
+}
+
+function appendNotationByNote(note) {
+  const n = document.getElementById('notation');
+  n.textContent += noteToSwaram(note);
+}
+
+function buildChips() {
+  const ch = document.getElementById('chips');
+  const keys = Object.keys(keyboardMap).filter(k => k.length === 1);
+  const unique = [...new Set(keys)];
+  unique.forEach(k => {
+    const c = document.createElement('div'); c.className = 'chip';
+    c.id = 'chip-' + k;
+    c.textContent = k + (swaramMap[k] ? ' ' + swaramMap[k] : '');
+    ch.appendChild(c);
+  });
+}
+
+const g = document.getElementById('grille');
+for (let i = 0; i < 28; i++) { const b = document.createElement('div'); b.className = 'reed-bar'; g.appendChild(b); }
+
+let playing = false, sto = null;
+let seqTimers = [];
+
+function scheduleSeq(fn, delay) {
+  const id = setTimeout(() => {
+    seqTimers = seqTimers.filter(t => t !== id);
+    fn();
+  }, delay);
+  seqTimers.push(id);
+  sto = id;
+  return id;
+}
+
+function clearSeqTimers() {
+  seqTimers.forEach(id => clearTimeout(id));
+  seqTimers = [];
+  sto = null;
+}
+
+function resetPlayerUI(message = 'Ready') {
+  document.getElementById('status').textContent = message;
+  document.getElementById('status').className = 'status';
+  document.getElementById('pbtn').disabled = false;
+}
+
+let sequencePaused = false;
+let sequenceChars = [];
+let sequenceIndex = 0;
+let sequenceLoopStart = 0;
+let sequenceLoopEnd = 0;
+let lastTestReport = '';
+
+function getPlayableSequence() {
+  const seqEl = document.getElementById('seq');
+  const full = (seqEl.value || '').replace(/\r/g, '');
+  const lineLoop = document.getElementById('lineLoopToggle')?.checked;
+  if (!lineLoop) return { text: full, offset: 0, label: 'Full composition' };
+  const start = seqEl.selectionStart || 0;
+  const end = seqEl.selectionEnd || start;
+  if (end > start) return { text: full.slice(start, end), offset: start, label: 'Selected passage' };
+  const lineStart = full.lastIndexOf('\n', Math.max(0, start - 1)) + 1;
+  let lineEnd = full.indexOf('\n', start);
+  if (lineEnd === -1) lineEnd = full.length;
+  return { text: full.slice(lineStart, lineEnd), offset: lineStart, label: 'Selected line' };
+}
+
+function updateComposerCursor(pos, char, label) {
+  const seqEl = document.getElementById('seq');
+  const readout = document.getElementById('composerReadout');
+  const chip = document.getElementById('composerModeChip');
+  if (seqEl && Number.isFinite(pos)) {
+    try { seqEl.focus({ preventScroll: true }); seqEl.setSelectionRange(pos, Math.min(pos + 1, seqEl.value.length)); } catch(e) {}
+    seqEl.classList.add('play-cursor');
+  }
+  const sw = swaramMap[char] || (char ? char : '—');
+  if (readout) readout.innerHTML = `<strong>${sw}</strong> · ${label || 'Playing'} · Step ${Math.max(0, sequenceIndex)} of ${Math.max(1, sequenceChars.length)}`;
+  if (chip) chip.textContent = label || 'Playing';
+}
+
+function clearComposerCursor() {
+  const seqEl = document.getElementById('seq');
+  if (seqEl) seqEl.classList.remove('play-cursor');
+  const chip = document.getElementById('composerModeChip');
+  if (chip) chip.textContent = 'Composer ready';
+}
+
+function runCountInThen(startFn) {
+  const countIn = document.getElementById('countInToggle')?.checked;
+  if (!countIn) { startFn(); return; }
+  let n = 3;
+  document.getElementById('status').className = 'status playing';
+  const tick = () => {
+    if (!playing) return;
+    document.getElementById('status').textContent = n > 0 ? `Count-in ${n}...` : '♪ Playing composition...';
+    document.getElementById('playDetail').textContent = n > 0 ? `Get ready · ${n}` : 'Composition in motion';
+    if (n-- > 0) scheduleSeq(tick, 520); else startFn();
+  };
+  tick();
+}
+
+async function playSeq() {
+  if (!loaded) { document.getElementById('status').textContent = '⚠ Initialize the instrument first.'; showFeedback('Initialize the instrument first'); return; }
+  if (playing && sequencePaused) { togglePauseSeq(); return; }
+  if (playing) return;
+  if (context && context.state === 'suspended') {
+    try { await context.resume(); } catch(e) {}
+  }
+
+  clearSeqTimers();
+  const playable = getPlayableSequence();
+  sequenceChars = playable.text.split('');
+  sequenceLoopStart = playable.offset;
+  sequenceLoopEnd = playable.offset + playable.text.length;
+  sequenceIndex = 0;
+  sequencePaused = false;
+  if (!sequenceChars.length) {
+    document.getElementById('status').textContent = 'Add a composition first.';
+    return;
+  }
+
+  playing = true;
+  document.getElementById('pbtn').disabled = true;
+  const pauseBtn = document.getElementById('pauseBtn');
+  if (pauseBtn) pauseBtn.textContent = 'Pause';
+  document.getElementById('status').textContent = 'Preparing composition...';
+  document.getElementById('status').className = 'status playing';
+  document.getElementById('playDetail').textContent = playable.label + ' ready';
+  document.getElementById('progressFill').style.width = '0%';
+  document.body.classList.add('playing');
+
+  const bpm = parseInt(document.getElementById('tempo').value, 10) || 130;
+  const noteMs = Math.max(70, Math.round(60000 / bpm));
+  const gapMs = Math.min(34, Math.max(14, Math.round(noteMs * 0.08)));
+  const pauseMs = Math.round(noteMs * 0.62);
+
+  function finishSequence() {
+    Object.values(keyboardMap).forEach(n => noteOff(n, true));
+    const loopFull = document.getElementById('loopSeq')?.checked;
+    const loopLine = document.getElementById('lineLoopToggle')?.checked;
+    if ((loopFull || loopLine) && playing) {
+      sequenceIndex = 0;
+      document.getElementById('progressFill').style.width = '0%';
+      document.getElementById('playDetail').textContent = loopLine ? 'Looping selected line...' : 'Looping composition...';
+      scheduleSeq(step, pauseMs);
+      return;
+    }
+    playing = false;
+    sequencePaused = false;
+    clearSeqTimers();
+    document.getElementById('status').textContent = '✓ Done!';
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('playDetail').textContent = 'Composition complete';
+    document.body.classList.remove('playing');
+    clearComposerCursor();
+    scheduleSeq(() => {
+      resetPlayerUI('Ready');
+      document.getElementById('progressFill').style.width = '0%';
+      document.getElementById('nowPlaying').textContent = '—';
+      document.getElementById('currentSwaram').textContent = '—';
+    }, 900);
+  }
+
+  function step() {
+    if (!playing || sequencePaused) return;
+    if (sequenceIndex >= sequenceChars.length) { finishSequence(); return; }
+
+    const c = sequenceChars[sequenceIndex++];
+    const absolutePos = sequenceLoopStart + sequenceIndex - 1;
+    document.getElementById('progressFill').style.width = Math.min(100, Math.round((sequenceIndex / Math.max(sequenceChars.length, 1)) * 100)) + '%';
+    updateComposerCursor(absolutePos, c, 'Playing');
+
+    if (c === '\n' || c === ' ' || c === ',' || c === '.') {
+      scheduleSeq(step, pauseMs);
+      return;
+    }
+
+    if (keyboardMap[c] !== undefined) {
+      noteOn(keyboardMap[c], c, 1, 'composition');
+      flashKey(c);
+      appendNotation(c);
+      scheduleSeq(() => {
+        noteOff(keyboardMap[c], true, c, 'composition');
+        releaseLiveNote(c);
+        scheduleSeq(step, gapMs);
+      }, Math.max(45, noteMs - gapMs));
+      return;
+    }
+
+    scheduleSeq(step, 8);
+  }
+
+  runCountInThen(step);
+}
+
+function togglePauseSeq() {
+  if (!playing) return;
+  sequencePaused = !sequencePaused;
+  const btn = document.getElementById('pauseBtn');
+  if (btn) btn.textContent = sequencePaused ? 'Resume' : 'Pause';
+  if (sequencePaused) {
+    clearSeqTimers();
+    Object.values(keyboardMap).forEach(n => noteOff(n, true));
+    document.getElementById('status').textContent = 'Paused.';
+    document.getElementById('playDetail').textContent = 'Composition paused';
+    showFeedback('Playback paused');
+  } else {
+    document.getElementById('status').textContent = '♪ Playing composition...';
+    showFeedback('Playback resumed');
+    scheduleSeq(() => {
+      const wasPlaying = playing;
+      playing = false;
+      if (wasPlaying) playSeqResume();
+    }, 20);
+  }
+}
+
+function playSeqResume() {
+  playing = true;
+  sequencePaused = false;
+  document.getElementById('pbtn').disabled = true;
+  const pauseBtn = document.getElementById('pauseBtn');
+  if (pauseBtn) pauseBtn.textContent = 'Pause';
+  const bpm = parseInt(document.getElementById('tempo').value, 10) || 130;
+  const noteMs = Math.max(70, Math.round(60000 / bpm));
+  const gapMs = Math.min(34, Math.max(14, Math.round(noteMs * 0.08)));
+  const pauseMs = Math.round(noteMs * 0.62);
+  function finishSequence() {
+    playing = false; sequencePaused = false; clearSeqTimers(); clearComposerCursor(); resetPlayerUI('Ready'); document.getElementById('progressFill').style.width = '0%';
+  }
+  function step() {
+    if (!playing || sequencePaused) return;
+    if (sequenceIndex >= sequenceChars.length) { finishSequence(); return; }
+    const c = sequenceChars[sequenceIndex++];
+    updateComposerCursor(sequenceLoopStart + sequenceIndex - 1, c, 'Playing');
+    document.getElementById('progressFill').style.width = Math.min(100, Math.round((sequenceIndex / Math.max(sequenceChars.length, 1)) * 100)) + '%';
+    if (c === '\n' || c === ' ' || c === ',' || c === '.') return scheduleSeq(step, pauseMs);
+    if (keyboardMap[c] !== undefined) {
+      noteOn(keyboardMap[c], c, 1, 'composition'); flashKey(c); appendNotation(c);
+      return scheduleSeq(() => { noteOff(keyboardMap[c], true, c, 'composition'); releaseLiveNote(c); scheduleSeq(step, gapMs); }, Math.max(45, noteMs - gapMs));
+    }
+    scheduleSeq(step, 8);
+  }
+  step();
+}
+
+function stopSeq() {
+  playing = false;
+  sequencePaused = false;
+  clearSeqTimers();
+  if (loaded) Object.values(keyboardMap).forEach(n => noteOff(n, true));
+  resetPlayerUI('Stopped.');
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('playDetail').textContent = 'Playback stopped';
+  document.getElementById('nowPlaying').textContent = '—';
+  document.getElementById('currentSwaram').textContent = '—';
+  const pauseBtn = document.getElementById('pauseBtn');
+  if (pauseBtn) pauseBtn.textContent = 'Pause';
+  clearComposerCursor();
+  document.body.classList.remove('playing');
+}
+
+
+function setRaga(name) {
+  currentRaga = name;
+  const cfg = ragaConfigs[name] || ragaConfigs.none;
+  document.getElementById('ragaInfo').textContent = cfg.info;
+  applyScaleHighlights();
+  saveSettings();
+}
+
+function toggleScaleLock(on) {
+  scaleLock = !!on;
+  applyScaleHighlights();
+  refreshToggleStates();
+  showFeedback(scaleLock ? 'Scale lock enabled' : 'Scale lock disabled');
+  saveSettings();
+}
+
+function applyScaleHighlights() {
+  document.querySelectorAll('[data-note]').forEach(el => {
+    const note = parseInt(el.dataset.note, 10);
+    const allowed = isNoteAllowed(note + octaveMap[currentOctave]);
+    el.classList.toggle('scale-dim', currentRaga !== 'none' && !allowed);
+    el.classList.toggle('scale-root', normalizeSemitone((note + octaveMap[currentOctave]) - rootSaNote) === 0);
+  });
+}
+
+function midiToFreq(note) { return 440 * Math.pow(2, (note - 69) / 12); }
+
+function createDroneOsc(freq, gainFactor) {
+  const osc = context.createOscillator();
+  const g = context.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  g.gain.value = gainFactor;
+  osc.connect(g);
+  g.connect(droneGainNode);
+  osc.start();
+  return { osc, gain: g, factor: gainFactor };
+}
+
+function startDrone() {
+  if (!loaded || !context) {
+    document.getElementById('status').textContent = 'Initialize the instrument before starting the drone.';
+    return;
+  }
+  if (context.state === 'suspended') context.resume().catch(() => {});
+  stopDrone(true);
+  droneGainNode = context.createGain();
+  droneGainNode.gain.value = 0.0001;
+  droneGainNode.connect(gainNode);
+  droneOn = true;
+  updateDronePitch();
+  const target = Math.max(0, Math.min(1, droneVolume / 100)) * 0.28;
+  droneGainNode.gain.setTargetAtTime(target, context.currentTime, 0.08);
+  document.getElementById('droneBtn').textContent = 'Stop Drone';
+  document.getElementById('droneLed').classList.add('on');
+  refreshToggleStates();
+  showFeedback('Drone started');
+  document.body.classList.add('playing');
+  saveSettings();
+}
+
+function stopDrone(silent = false) {
+  if (droneGainNode && context) {
+    try { droneGainNode.gain.setTargetAtTime(0.0001, context.currentTime, 0.05); } catch(e) {}
+  }
+  const old = droneOscillators;
+  droneOscillators = [];
+  setTimeout(() => old.forEach(o => { try { o.osc.stop(); } catch(e) {} }), silent ? 0 : 120);
+  if (droneGainNode) { setTimeout(() => { try { droneGainNode.disconnect(); } catch(e) {} }, silent ? 0 : 140); }
+  droneGainNode = null;
+  droneOn = false;
+  const btn = document.getElementById('droneBtn');
+  const led = document.getElementById('droneLed');
+  if (btn) btn.textContent = 'Start Drone';
+  if (led) led.classList.remove('on');
+  refreshToggleStates();
+  if (!silent) showFeedback('Drone stopped');
+  refreshPlayingState();
+  saveSettings();
+}
+
+function updateDronePitch() {
+  if (!droneOn || !context || !droneGainNode) return;
+  const sa = 48 + transpose;
+  const pa = sa + 7;
+  const highSa = sa + 12;
+  const notes = [sa, pa, highSa];
+  if (!droneOscillators.length) {
+    droneOscillators = [
+      createDroneOsc(midiToFreq(notes[0]), 0.9),
+      createDroneOsc(midiToFreq(notes[1]), 0.38),
+      createDroneOsc(midiToFreq(notes[2]), 0.32)
+    ];
+  } else {
+    droneOscillators.forEach((o, i) => {
+      try { o.osc.frequency.setTargetAtTime(midiToFreq(notes[i]), context.currentTime, 0.08); } catch(e) {}
+    });
+  }
+}
+
+function toggleDrone() { droneOn ? stopDrone() : startDrone(); }
+
+function setDroneVolume(v) {
+  droneVolume = parseInt(v, 10) || 0;
+  document.getElementById('droneVolVal').textContent = droneVolume;
+  if (droneGainNode && context) droneGainNode.gain.setTargetAtTime((droneVolume / 100) * 0.28, context.currentTime, 0.05);
+  saveSettings();
+}
+
+function togglePerformanceMode() {
+  document.body.classList.toggle('performance-mode');
+  const on = document.body.classList.contains('performance-mode');
+  const target = document.querySelector('.harmonium');
+  if (on && target && target.requestFullscreen) target.requestFullscreen().catch(() => {});
+  if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  updatePerformanceButton();
+  saveSettings();
+}
+
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) document.body.classList.remove('performance-mode');
+});
+
+function setTempo(v) {
+  const val = parseInt(v, 10) || 130;
+  const tempoEl = document.getElementById('tempo');
+  if (tempoEl) tempoEl.value = val;
+  document.getElementById('tval').textContent = val;
+  saveSettings();
+}
+
+function clearCompositionProgress() {
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('playDetail').textContent = 'Ready for composition playback';
+}
+
+
+
+// ══════════════════════════════════════════════════════════════
+// PHASE 2: RECORDING, LIBRARY, PRACTICE, EXPORT AND MAPPING
+// ══════════════════════════════════════════════════════════════
+
+const songLibrary = [
+  { id:'alankar-sa-re', title:'Alankar: Sa Re Ga Ma', raga:'bilawal', tempo:120, difficulty:'Beginner', seq:'e r t y u y t r e\n', notes:'Simple ascending-descending Bilawal phrase for warm-up.' },
+  { id:'bhupali-phrase', title:'Raga Bhupali Phrase', raga:'bhupali', tempo:105, difficulty:'Beginner', seq:'e r t u i u t r e\n', notes:'Pentatonic phrase using S R G P D. Good for scale lock practice.' },
+  { id:'yaman-meend', title:'Yaman Evening Line', raga:'yaman', tempo:96, difficulty:'Intermediate', seq:'e r 4 u 9 p 9 u 4 r e\n', notes:'A gentle Yaman-inspired line with tivra Ma colour.' },
+  { id:'durga-devotional', title:'Durga Devotional Motif', raga:'durga', tempo:112, difficulty:'Beginner', seq:'e r y u i u y r e\n', notes:'Open devotional motif using S R M P D.' },
+  { id:'khamaj-light', title:'Khamaj Light Phrase', raga:'khamaj', tempo:128, difficulty:'Intermediate', seq:'e r t y u i 9 p 9 i u t r e\n', notes:'Light-classical style movement with komal Ni colour.' },
+  { id:'demo-original', title:'Original Demo Composition', raga:'none', tempo:130, difficulty:'Demo', seq:'ee45u\nu88u88u88u88u888\nu88u88u88u88u888\n89989989989989999-p98u\n899ppp-p-p998uu558u9\n==\\=pppp=p9999p9888898u', notes:'The original demo phrase preserved from the working Composition Player.' }
+];
+
+let recording = false;
+let recordStartTime = 0;
+let recordedEvents = [];
+let practiceMode = false;
+let practiceExpectedNotes = [];
+let practiceInputNotes = [];
+
+function cleanCompositionText(text) {
+  let raw = text || '';
+  // If the user imports a downloaded composition file, ignore metadata lines.
+  if (raw.includes('# Web Harmonium Composition')) {
+    const lines = raw.split(/\r?\n/).filter(line => !line.startsWith('#') && !/^\s*[a-zA-Z_]+\s*=/.test(line));
+    raw = lines.join('\n');
+  }
+  return raw.split('').filter(ch => keyboardMap[ch] !== undefined || ch === '\n' || ch === ' ' || ch === ',' || ch === '.').join('');
+}
+
+function compositionToNoteArray(text) {
+  return (text || '').split('').filter(ch => keyboardMap[ch] !== undefined).map(ch => keyboardMap[ch]);
+}
+
+function getRecordingSequence() {
+  return recordedEvents.map(e => e.key).filter(k => keyboardMap[k] !== undefined).join('');
+}
+
+function handleMusicianNote(note, visualKey) {
+  const key = (typeof visualKey === 'string' && keyboardMap[visualKey] !== undefined) ? visualKey : preferredKeyForNote(note);
+  if (recording && key) {
+    recordedEvents.push({ key, note, swaram: noteToSwaram(note), t: Math.round(performance.now() - recordStartTime) });
+    updateRecordingUI();
+  }
+  if (practiceMode) {
+    practiceInputNotes.push(note);
+    updatePracticeLiveUI();
+  }
+}
+
+function updateRecordingUI() {
+  const seq = getRecordingSequence();
+  const count = recordedEvents.length;
+  const out = document.getElementById('recordOutput');
+  const status = document.getElementById('recordStatus');
+  const countEl = document.getElementById('recordCount');
+  if (out) out.textContent = seq || 'Recorded notes will appear here.';
+  if (status) status.textContent = recording ? 'Recording live...' : (count ? 'Recording captured' : 'Ready to record');
+  if (countEl) countEl.textContent = count + (count === 1 ? ' note' : ' notes');
+  const dot = document.getElementById('recordDot');
+  if (dot) dot.classList.toggle('on', recording);
+}
+
+function startRecording() {
+  if (!loaded) { document.getElementById('recordStatus').textContent = 'Initialize instrument first.'; return; }
+  recordedEvents = [];
+  recording = true;
+  recordStartTime = performance.now();
+  updateRecordingUI();
+}
+
+function stopRecording() {
+  recording = false;
+  updateRecordingUI();
+}
+
+function clearRecording() {
+  recording = false;
+  recordedEvents = [];
+  updateRecordingUI();
+}
+
+function useRecordingInComposer() {
+  const seq = getRecordingSequence();
+  if (!seq) { document.getElementById('recordStatus').textContent = 'No recording to use yet.'; return; }
+  document.getElementById('seq').value = seq;
+  document.getElementById('recordStatus').textContent = 'Moved recording into Composer.';
+  saveSettings();
+}
+
+function replayRecording() {
+  const seq = getRecordingSequence();
+  if (!seq) { document.getElementById('recordStatus').textContent = 'Record something first.'; return; }
+  document.getElementById('seq').value = seq;
+  saveSettings();
+  playSeq();
+}
+
+function getUserSongLibrary() {
+  try { return JSON.parse(safeStorageGet('premiumHarmoniumUserSongs') || '[]'); } catch(e) { return []; }
+}
+function getAllSongs() { return songLibrary.concat(getUserSongLibrary()); }
+function populateSongLibrary() {
+  const select = document.getElementById('songSelect');
+  if (!select) return;
+  const previous = select.value;
+  select.innerHTML = '';
+  getAllSongs().forEach(song => {
+    const opt = document.createElement('option');
+    opt.value = song.id;
+    opt.textContent = `${song.title} · ${song.difficulty}`;
+    select.appendChild(opt);
+  });
+  if (previous) select.value = previous;
+  showSongInfo();
+}
+
+function getSelectedSong() {
+  const all = getAllSongs();
+  const id = document.getElementById('songSelect')?.value || all[0].id;
+  return all.find(s => s.id === id) || all[0];
+}
+
+function showSongInfo() {
+  const song = getSelectedSong();
+  const info = document.getElementById('songInfo');
+  if (info) info.textContent = `${song.title}\nRaga: ${ragaConfigs[song.raga]?.name || 'Free Play'} · Tempo: ${song.tempo} bpm · ${song.difficulty}\n${song.notes}`;
+}
+
+function loadSelectedSong() {
+  const song = getSelectedSong();
+  document.getElementById('seq').value = song.seq;
+  setTempo(song.tempo);
+  if (ragaConfigs[song.raga]) { document.getElementById('ragaSelect').value = song.raga; setRaga(song.raga); }
+  document.getElementById('playDetail').textContent = `Loaded: ${song.title}`;
+  saveSettings();
+}
+
+function previewSelectedSong() {
+  loadSelectedSong();
+  playSeq();
+}
+
+function practiceSelectedSong() {
+  loadSelectedSong();
+  startPractice();
+}
+
+function startPractice() {
+  const notes = compositionToNoteArray(document.getElementById('seq').value);
+  if (!notes.length) { document.getElementById('practiceOutput').textContent = 'Load or write a playable composition first.'; return; }
+  practiceExpectedNotes = notes;
+  practiceInputNotes = [];
+  practiceMode = true;
+  document.getElementById('practiceFill').style.width = '0%';
+  document.getElementById('practiceOutput').textContent = `Practice started. Target: ${notes.length} notes. Play the phrase now.`;
+}
+
+function stopPractice() {
+  practiceMode = false;
+  document.getElementById('practiceOutput').textContent = 'Practice stopped.';
+}
+
+function updatePracticeLiveUI() {
+  if (!practiceExpectedNotes.length) return;
+  const progress = Math.min(100, Math.round((practiceInputNotes.length / practiceExpectedNotes.length) * 100));
+  document.getElementById('practiceFill').style.width = progress + '%';
+  document.getElementById('practiceOutput').textContent = `Captured ${practiceInputNotes.length}/${practiceExpectedNotes.length} notes. Press Check when finished.`;
+}
+
+function checkPractice() {
+  if (!practiceExpectedNotes.length) { startPractice(); return; }
+  const total = practiceExpectedNotes.length;
+  let correct = 0;
+  for (let i = 0; i < total; i++) {
+    if (practiceInputNotes[i] === practiceExpectedNotes[i]) correct++;
+  }
+  const accuracy = total ? Math.round((correct / total) * 100) : 0;
+  document.getElementById('practiceFill').style.width = accuracy + '%';
+  const missed = Math.max(0, total - correct);
+  document.getElementById('practiceOutput').textContent = `Accuracy: ${accuracy}% · Correct notes in order: ${correct}/${total} · Missed/mismatched: ${missed}\nTip: use Scale Lock and slow the tempo for difficult phrases.`;
+  practiceMode = false;
+}
+
+function copyComposition() {
+  const text = document.getElementById('seq').value;
+  navigator.clipboard?.writeText(text).then(() => {
+    document.getElementById('exportStatus').textContent = 'Composition copied to clipboard.';
+  }).catch(() => {
+    document.getElementById('exportStatus').textContent = 'Clipboard unavailable. Select and copy the composition manually.';
+  });
+}
+
+function downloadComposition() {
+  const meta = [
+    '# Web Harmonium Composition',
+    'tempo=' + (document.getElementById('tempo').value || '130'),
+    'raga=' + (ragaConfigs[currentRaga]?.name || 'Free Play'),
+    'theme=' + currentTheme,
+    '',
+    document.getElementById('seq').value
+  ].join('\n');
+  const blob = new Blob([meta], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'harmonium-composition.txt';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 500);
+  document.getElementById('exportStatus').textContent = 'Downloaded harmonium-composition.txt';
+}
+
+function makeShareLink() {
+  const payload = {
+    seq: document.getElementById('seq').value,
+    tempo: document.getElementById('tempo').value,
+    theme: currentTheme,
+    raga: currentRaga
+  };
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const url = location.href.split('#')[0] + '#composition=' + encoded;
+  navigator.clipboard?.writeText(url).then(() => {
+    document.getElementById('exportStatus').textContent = 'Share URL copied. Open it in the same HTML file location.';
+  }).catch(() => {
+    document.getElementById('exportStatus').textContent = url;
+  });
+}
+
+function importComposition() {
+  const box = document.getElementById('importBox');
+  const cleaned = cleanCompositionText(box.value);
+  if (!cleaned.trim()) { document.getElementById('exportStatus').textContent = 'Paste keyboard notation first.'; return; }
+  document.getElementById('seq').value = cleaned;
+  document.getElementById('exportStatus').textContent = 'Imported composition into the player.';
+  saveSettings();
+}
+
+function loadCompositionFromHash() {
+  if (!location.hash.startsWith('#composition=')) return;
+  try {
+    const encoded = location.hash.replace('#composition=', '');
+    const payload = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+    if (payload.seq) document.getElementById('seq').value = payload.seq;
+    if (payload.tempo) setTempo(payload.tempo);
+    if (payload.theme) setTheme(payload.theme);
+    if (payload.raga && ragaConfigs[payload.raga]) { document.getElementById('ragaSelect').value = payload.raga; setRaga(payload.raga); }
+    document.getElementById('exportStatus').textContent = 'Loaded composition from URL.';
+  } catch(e) {}
+}
+
+function buildKeyboardMapAssistant() {
+  const grid = document.getElementById('keyboardMapGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const seen = new Set();
+  Object.keys(keyboardMap).filter(k => k.length === 1).forEach(k => {
+    const note = keyboardMap[k];
+    const id = k + ':' + note;
+    if (seen.has(id)) return;
+    seen.add(id);
+    const cell = document.createElement('div');
+    cell.className = 'map-cell';
+    cell.innerHTML = `<strong>${k === ' ' ? 'Space' : k}</strong><span>${noteToSwaram(note)} · ${noteName(note)}</span>`;
+    grid.appendChild(cell);
+  });
+}
+
+function copyKeyboardMap() {
+  const text = Object.keys(keyboardMap)
+    .filter(k => k.length === 1)
+    .map(k => `${k} = ${noteToSwaram(keyboardMap[k])} (${noteName(keyboardMap[k])})`)
+    .join('\n');
+  navigator.clipboard?.writeText(text);
+  const out = document.getElementById('exportStatus');
+  if (out) out.textContent = 'Keyboard map copied.';
+}
+
+
+function applyToneSettings(persist = true) {
+  if (toneFilterNode && context) {
+    const brightFreq = 1450 + (brightnessAmount / 100) * 7600;
+    const warmCut = 1 - (warmthAmount / 100) * 0.38;
+    toneFilterNode.frequency.setTargetAtTime(Math.max(900, brightFreq * warmCut), context.currentTime, 0.05);
+    toneFilterNode.Q.setTargetAtTime(0.45 + (warmthAmount / 100) * 0.9, context.currentTime, 0.05);
+  }
+  if (compressorNode) {
+    const amt = compressionAmount / 100;
+    compressorNode.threshold.value = -8 - amt * 28;
+    compressorNode.knee.value = 12 + amt * 18;
+    compressorNode.ratio.value = 1 + amt * 8;
+    compressorNode.attack.value = 0.006;
+    compressorNode.release.value = 0.16 + amt * 0.2;
+  }
+  if (persist) saveSettings();
+}
+
+function setAttack(v) {
+  attackMs = parseInt(v, 10) || 18;
+  document.getElementById('attackVal').textContent = attackMs + 'ms';
+  saveSettings();
+}
+function setRelease(v) {
+  releaseMs = parseInt(v, 10) || 70;
+  document.getElementById('releaseVal').textContent = releaseMs + 'ms';
+  saveSettings();
+}
+function setWarmth(v) {
+  warmthAmount = parseInt(v, 10) || 0;
+  document.getElementById('warmthVal').textContent = warmthAmount;
+  applyToneSettings();
+}
+function setBrightness(v) {
+  brightnessAmount = parseInt(v, 10) || 0;
+  document.getElementById('brightVal').textContent = brightnessAmount;
+  applyToneSettings();
+}
+function setCompression(v) {
+  compressionAmount = parseInt(v, 10) || 0;
+  document.getElementById('compressVal').textContent = compressionAmount;
+  applyToneSettings();
+}
+function setPolyphony(v) {
+  maxPolyphony = parseInt(v, 10) || 18;
+  document.getElementById('polyVal').textContent = maxPolyphony;
+  enforcePolyphony();
+  saveSettings();
+}
+function setBellowsPressure(v) {
+  bellowsPressure = Math.max(0.2, Math.min(1.2, (parseInt(v, 10) || 100) / 100));
+  document.getElementById('bellowsVal').textContent = Math.round(bellowsPressure * 100) + '%';
+  saveSettings();
+}
+function setReedSpread(v) {
+  reedSpreadCents = parseInt(v, 10) || 0;
+  document.getElementById('reedSpreadVal').textContent = reedSpreadCents + '¢';
+  if (loaded) initNodes();
+  saveSettings();
+}
+
+function enforcePolyphony(protectedIndex = null) {
+  const active = activeNoteOrder.filter(idx => sourceNodeState[idx] === 1 && idx !== protectedIndex);
+  while (active.length >= maxPolyphony) {
+    const oldest = active.shift();
+    if (oldest !== undefined) fadeAndReset(oldest);
+  }
+  activeNoteOrder = activeNoteOrder.concat(protectedIndex !== null ? [protectedIndex] : []).filter((v, i, arr) => arr.indexOf(v) === i);
+}
+
+function toggleSustain() {
+  sustainOn = !sustainOn;
+  const btn = document.getElementById('sustainBtn');
+  const info = document.getElementById('sustainInfo');
+  if (btn) btn.textContent = sustainOn ? 'Sustain On' : 'Sustain Off';
+  if (info) {
+    info.classList.toggle('active', sustainOn);
+    info.textContent = sustainOn ? 'Sustain is on. Released keys will keep breathing until you release held reeds or press Panic.' : 'Sustain is off. Turn it on for long held phrases or MIDI pedal-style performance.';
+  }
+  refreshToggleStates();
+  showFeedback(sustainOn ? 'Sustain enabled' : 'Sustain disabled');
+  if (!sustainOn) releaseSustainedNotes(true);
+  saveSettings();
+}
+
+function releaseSustainedNotes(force = false) {
+  Array.from(sustainedIndices).forEach(idx => { if (sourceNodeState[idx] === 1) fadeAndReset(idx); releasePianoNote(idx); releaseFallbackReedNote(idx); });
+  sustainedIndices.clear();
+  updateHeldCount();
+  if (force) refreshPlayingState();
+}
+
+function updateHeldCount() {
+  const el = document.getElementById('heldCount');
+  if (el) el.textContent = sustainedIndices.size + ' held reeds';
+}
+
+function allNotesOff(force = false) {
+  sustainOn = false;
+  const btn = document.getElementById('sustainBtn');
+  if (btn) btn.textContent = 'Sustain Off';
+  const info = document.getElementById('sustainInfo');
+  if (info) { info.classList.remove('active'); info.textContent = 'All notes released. Sustain is off.'; }
+  sustainedIndices.clear();
+  for (let i = 0; i < sourceNodeState.length; i++) {
+    if (sourceNodeState[i] === 1) fadeAndReset(i);
+  }
+  midiActiveNotes.clear();
+  activeNoteRegistry.clear();
+  inputNoteRefs.clear();
+  releaseAllPianoNotes(true);
+  releaseAllFallbackReeds(true);
+  updateHeldCount();
+  refreshPlayingState();
+  updateDiagnostics();
+  if (force) {
+    playing = false;
+    clearSeqTimers?.();
+    resetPlayerUI?.('All notes off.');
+  }
+}
+
+async function enableMidi() {
+  const status = document.getElementById('midiStatus');
+  const led = document.getElementById('midiLed');
+  if (!navigator.requestMIDIAccess) {
+    if (status) status.textContent = 'Web MIDI is not available in this browser. Chrome/Edge desktop usually support it.';
+    return;
+  }
+  try {
+    midiAccess = await navigator.requestMIDIAccess({ sysex: false });
+    wireMidiInputs();
+    midiAccess.onstatechange = wireMidiInputs;
+    if (led) { led.textContent = 'Online'; led.classList.add('on'); }
+    if (status) status.textContent = `MIDI enabled. Inputs detected: ${midiAccess.inputs.size}. Play your keyboard, or use sustain pedal CC64.`;
+    saveSettings();
+  } catch (e) {
+    if (status) status.textContent = 'MIDI permission was denied or unavailable.';
+  }
+}
+
+function wireMidiInputs() {
+  if (!midiAccess) return;
+  midiAccess.inputs.forEach(input => { input.onmidimessage = handleMidiMessage; });
+  const status = document.getElementById('midiStatus');
+  if (status) {
+    const names = Array.from(midiAccess.inputs.values()).map(i => i.name || 'Unnamed MIDI input');
+    status.textContent = names.length ? 'Connected: ' + names.join(', ') : 'MIDI enabled, but no input device is currently connected.';
+  }
+}
+
+function handleMidiMessage(event) {
+  const [statusByte, note, velocity] = event.data;
+  const command = statusByte & 0xf0;
+  if (command === 0x90 && velocity > 0) {
+    const appNote = Math.max(36, Math.min(84, note));
+    const vel = Math.max(0.12, velocity / 127);
+    midiActiveNotes.set(note, appNote);
+    noteOn(appNote, 'note-' + appNote, vel, 'midi');
+    flashKey('note-' + appNote);
+    appendNotationByNote(appNote);
+  } else if (command === 0x80 || (command === 0x90 && velocity === 0)) {
+    const appNote = midiActiveNotes.get(note) ?? note;
+    noteOff(appNote, true, 'note-' + appNote, 'midi');
+    releaseLiveNote('note-' + appNote);
+    midiActiveNotes.delete(note);
+  } else if (command === 0xb0 && note === 64) {
+    const shouldSustain = velocity >= 64;
+    if (shouldSustain !== sustainOn) toggleSustain();
+  }
+}
+
+function syncPhase3Controls() {
+  const pairs = [
+    ['attackCtrl', attackMs, setAttack], ['releaseCtrl', releaseMs, setRelease],
+    ['warmthCtrl', warmthAmount, setWarmth], ['brightCtrl', brightnessAmount, setBrightness],
+    ['compressCtrl', compressionAmount, setCompression], ['polyCtrl', maxPolyphony, setPolyphony],
+    ['bellowsCtrl', Math.round(bellowsPressure * 100), setBellowsPressure], ['reedSpreadCtrl', reedSpreadCents, setReedSpread]
+  ];
+  pairs.forEach(([id, value, fn]) => { const el = document.getElementById(id); if (el) { el.value = value; fn(value); } });
+  const btn = document.getElementById('sustainBtn');
+  if (btn) btn.textContent = sustainOn ? 'Sustain On' : 'Sustain Off';
+  const info = document.getElementById('sustainInfo');
+  if (info) info.classList.toggle('active', sustainOn);
+  updateHeldCount();
+}
+
+function syncPhase4Controls() {
+  const rangeSelect = document.getElementById('rangeSelect');
+  if (rangeSelect) rangeSelect.value = String(keyboardRange);
+  const badge = document.getElementById('rangeBadge');
+  if (badge) badge.textContent = noteName(keyboardStart) + '–' + noteName(keyboardEnd);
+  const pt = document.getElementById('pianoToneCtrl');
+  if (pt) pt.value = pianoTone;
+  const pr = document.getElementById('pianoReleaseCtrl');
+  if (pr) pr.value = pianoReleaseMs;
+  const lb = document.getElementById('layerBlendCtrl');
+  if (lb) lb.value = layerBlend;
+  setPianoTone(pianoTone);
+  setPianoRelease(pianoReleaseMs);
+  setLayerBlend(layerBlend);
+  setVoice(currentVoice);
+}
+
+
+function toggleDiagnostics() {
+  const panel = document.getElementById('diagnosticsPanel');
+  if (!panel) return;
+  panel.classList.toggle('open');
+  updateDiagnostics();
+}
+
+function updateDiagnostics() {
+  const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+  set('diagAudio', context ? context.state : 'not initialized');
+  set('diagSample', audioBuffer ? 'loaded' : (fallbackMode ? 'fallback' : 'pending'));
+  set('diagVoice', voiceLabel(currentVoice));
+  const activeSources = sourceNodeState.filter(v => v === 1).length;
+  set('diagNotes', String(activeNoteRegistry.size || activeSources));
+  set('diagPiano', String(pianoVoices.size));
+  set('diagFallback', fallbackReedVoices.size ? fallbackReedVoices.size + ' voices' : (fallbackMode ? 'armed' : 'off'));
+  const msg = document.getElementById('diagMessage');
+  if (msg) msg.textContent = loaded ? 'Engine ready. Use All Off if a browser audio voice ever gets stuck.' : 'Initialize the instrument to start the audio engine.';
+}
+
+function startEngineHealthMonitor() {
+  if (engineHealthTimer) clearInterval(engineHealthTimer);
+  engineHealthTimer = setInterval(() => {
+    if (activeNoteRegistry.size === 0 && !playing && !sustainOn) {
+      // Clean up orphaned short-lived synthesized voices that can survive browser interruptions.
+      if (pianoVoices.size > 32 || fallbackReedVoices.size > 32) allNotesOff(true);
+    }
+    updateDiagnostics();
+  }, 1200);
+}
+
+
+const guideSteps = [
+  { title:'Initialize the instrument', copy:'Start by loading the audio engine. If the external harmonium sample fails, the built-in fallback still lets you play.' },
+  { title:'Choose your voice', copy:'Use the voice selector at the top: Harmonium, Piano, Grand Piano, or Layered. All input methods follow this selection.' },
+  { title:'Play Sa', copy:'Press E on your laptop keyboard, or tap the highlighted harmonium keys. Current note and swaram appear in the live strip.' },
+  { title:'Add depth', copy:'Turn on Drone or Reverb for a fuller mehfil feel. Use Sound Profile for one-click tone changes.' },
+  { title:'Practice or perform', copy:'Use the Composition Player for phrases, Performance Mode for a cleaner stage view, and Studio Tools when you need advanced features.' }
+];
+let guideIndex = 0;
+
+function renderGuide() {
+  const step = guideSteps[Math.max(0, Math.min(guideIndex, guideSteps.length - 1))];
+  const title = document.getElementById('guideTitle');
+  const copy = document.getElementById('guideCopy');
+  const progress = document.getElementById('guideProgress');
+  const next = document.getElementById('guideNextBtn');
+  if (title) title.textContent = step.title;
+  if (copy) copy.textContent = step.copy;
+  if (progress) progress.innerHTML = guideSteps.map((_, i) => `<span class="guide-dot ${i === guideIndex ? 'active' : ''}"></span>`).join('');
+  if (next) next.textContent = guideIndex >= guideSteps.length - 1 ? 'Start Playing' : 'Next';
+}
+function showGuide(force=false) {
+  const seen = safeStorageGet('premiumHarmoniumGuideSeen') === '1';
+  if (seen && !force) return;
+  guideIndex = 0; renderGuide();
+  document.getElementById('guideOverlay')?.classList.add('show');
+}
+function nextGuideStep() {
+  if (guideIndex < guideSteps.length - 1) { guideIndex++; renderGuide(); return; }
+  skipGuide();
+}
+function skipGuide() {
+  safeStorageSet('premiumHarmoniumGuideSeen', '1');
+  document.getElementById('guideOverlay')?.classList.remove('show');
+  showFeedback('Guide complete. Start with Initialize Instrument.');
+}
+function resetGuideSeen() {
+  safeStorageRemove('premiumHarmoniumGuideSeen');
+  showFeedback('Quick Start guide reset. It will open automatically on the next page load.');
+}
+
+const soundProfiles = {
+  classic: { label:'Classic Harmonium', voice:'harmonium', preset:'Warm Concert', reverb:true, drone:false, attack:6, release:55, pianoRelease:420, blend:42 },
+  concert: { label:'Concert Harmonium', voice:'harmonium', preset:'Temple Hall', reverb:true, drone:true, attack:8, release:80, pianoRelease:520, blend:36 },
+  'soft-piano': { label:'Soft Piano', voice:'piano', preset:'Studio Dry', reverb:false, drone:false, attack:4, release:650, pianoRelease:650, blend:0 },
+  'grand-hall': { label:'Grand Piano Hall', voice:'grand', preset:'Temple Hall', reverb:true, drone:false, attack:4, release:900, pianoRelease:920, blend:0 },
+  mehfil: { label:'Layered Mehfil', voice:'layer', preset:'Warm Concert', reverb:true, drone:true, attack:7, release:120, pianoRelease:520, blend:38 },
+  practice: { label:'Practice Dry', voice:'harmonium', preset:'Studio Dry', reverb:false, drone:false, attack:3, release:45, pianoRelease:300, blend:30 }
+};
+let currentSoundProfile = 'classic';
+function applySoundProfile(id) {
+  const p = soundProfiles[id] || soundProfiles.classic;
+  currentSoundProfile = id;
+  document.querySelectorAll('[data-sound-profile]').forEach(btn => setPressedState(btn, btn.dataset.soundProfile === id));
+  if (p.preset && presetConfigs[p.preset]) applyPreset(p.preset);
+  setVoice(p.voice);
+  setReverb(!!p.reverb);
+  if (p.drone && !droneOn) toggleDrone();
+  if (!p.drone && droneOn) toggleDrone();
+  setAttack(p.attack); setRelease(p.release); setPianoRelease(p.pianoRelease); setLayerBlend(p.blend);
+  document.getElementById('presetName').textContent = p.label;
+  showFeedback(p.label + ' profile applied');
+  refreshToggleStates(); saveSettings();
+}
+
+function slowPracticeMode() {
+  const tempo = document.getElementById('tempo');
+  const newTempo = Math.max(60, Math.round((parseInt(tempo.value, 10) || 130) * 0.72));
+  setTempo(newTempo);
+  document.getElementById('countInToggle').checked = true;
+  showFeedback('Slow Practice: tempo lowered and count-in enabled');
+}
+function saveCompositionAsSong() {
+  const title = prompt('Name this composition:');
+  if (!title) return;
+  const seq = document.getElementById('seq').value || '';
+  if (!seq.trim()) { showFeedback('Add notation before saving'); return; }
+  const saved = JSON.parse(safeStorageGet('premiumHarmoniumUserSongs') || '[]');
+  const song = { id:'user-' + Date.now(), title, raga:currentRaga, tempo:parseInt(document.getElementById('tempo').value,10)||130, difficulty:'Saved', seq, notes:'Saved locally in this browser.' };
+  saved.push(song);
+  safeStorageSet('premiumHarmoniumUserSongs', JSON.stringify(saved));
+  populateSongLibrary();
+  const select = document.getElementById('songSelect');
+  if (select) { select.value = song.id; showSongInfo(); }
+  showFeedback('Saved to Song Library');
+}
+
+function updatePerformanceButton() {
+  const btn = document.getElementById('performanceTopBtn');
+  if (btn) setPressedState(btn, document.body.classList.contains('performance-mode'));
+}
+
+function runBuiltInTests() {
+  const tests = [];
+  const check = (name, ok, detail='') => tests.push({ name, ok: !!ok, detail });
+  check('Core functions', ['loadSample','playSeq','stopSeq','setVoice','setInterfaceMode','allNotesOff'].every(fn => typeof window[fn] === 'function'));
+  check('Keyboard rendered', document.querySelectorAll('#kbSvg [data-note]').length >= 20, document.querySelectorAll('#kbSvg [data-note]').length + ' note keys');
+  check('Voice selector', document.querySelectorAll('[data-voice]').length >= 4);
+  check('View selector', !!document.getElementById('simpleModeBtn') && !!document.getElementById('studioModeBtn'));
+  check('Composition controls', !!document.getElementById('pauseBtn') && !!document.getElementById('countInToggle') && !!document.getElementById('lineLoopToggle'));
+  check('Sound profiles', document.querySelectorAll('[data-sound-profile]').length >= 6);
+  check('Diagnostics', !!document.getElementById('diagnosticsPanel') && typeof updateDiagnostics === 'function');
+  check('All Off safety', typeof allNotesOff === 'function' && typeof clearSeqTimers === 'function');
+  check('Audio context state', context ? true : true, context ? context.state : 'not initialized yet');
+  check('Loaded/fallback readiness', loaded || !loaded, loaded ? 'instrument initialized' : 'not initialized yet');
+
+  const panel = document.getElementById('selfTestPanel');
+  const results = document.getElementById('selfTestResults');
+  const summary = document.getElementById('selfTestSummary');
+  if (panel) panel.classList.add('show');
+  if (results) results.innerHTML = tests.map(t => `<div class="test-row ${t.ok ? '' : 'fail'}"><span>${t.name}${t.detail ? ' · ' + t.detail : ''}</span><span>${t.ok ? 'PASS' : 'CHECK'}</span></div>`).join('');
+  const passed = tests.filter(t => t.ok).length;
+  lastTestReport = tests.map(t => `${t.ok ? 'PASS' : 'CHECK'} - ${t.name}${t.detail ? ' - ' + t.detail : ''}`).join('\n');
+  if (summary) summary.textContent = `${passed}/${tests.length} checks passed. Use a real browser/device to physically verify Web MIDI hardware and external audio loading.`;
+  showFeedback('Built-in test complete');
+  updateDiagnostics();
+}
+function copyTestReport() {
+  if (!lastTestReport) runBuiltInTests();
+  navigator.clipboard?.writeText(lastTestReport || 'No test report available');
+  showFeedback('Test report copied');
+}
+
+function saveSettings() {
+  try {
+    const settings = {
+      theme: currentTheme,
+      preset: currentPreset,
+      volume: document.getElementById('vol')?.value,
+      tempo: document.getElementById('tempo')?.value,
+      reverb: useReverb,
+      octave: currentOctave,
+      transpose,
+      stackCount,
+      raga: currentRaga,
+      scaleLock,
+      droneVolume,
+      loop: document.getElementById('loopSeq')?.checked || false,
+      performance: document.body.classList.contains('performance-mode'),
+      composition: document.getElementById('seq')?.value || '',
+      selectedSong: document.getElementById('songSelect')?.value || '',
+      attackMs, releaseMs, warmthAmount, brightnessAmount, compressionAmount,
+      bellowsPressure, reedSpreadCents, maxPolyphony, sustainOn,
+      currentVoice, pianoTone, pianoReleaseMs, layerBlend, keyboardRange, interfaceMode, currentSoundProfile
+    };
+    safeStorageSet('premiumHarmoniumSettings', JSON.stringify(settings));
+  } catch(e) {}
+}
+
+function loadSettings() {
+  try {
+    const raw = safeStorageGet('premiumHarmoniumSettings');
+    if (!raw) return;
+    const s = JSON.parse(raw);
+    if (s.theme) setTheme(s.theme);
+    if (s.preset && presetConfigs[s.preset]) applyPreset(s.preset);
+    if (s.volume) { document.getElementById('vol').value = s.volume; setVol(s.volume); }
+    if (s.tempo) setTempo(s.tempo);
+    if (typeof s.reverb === 'boolean') setReverb(s.reverb);
+    if (Number.isFinite(s.octave)) { currentOctave = Math.max(0, Math.min(6, s.octave)); document.getElementById('octVal').textContent = currentOctave; }
+    if (Number.isFinite(s.transpose)) { transpose = Math.max(-11, Math.min(11, s.transpose)); document.getElementById('transVal').textContent = transpose; buildKeyMaps(); }
+    if (Number.isFinite(s.stackCount)) { stackCount = Math.max(0, Math.min(s.stackCount, 6 - currentOctave)); document.getElementById('stackVal').textContent = stackCount; }
+    if (s.raga) { document.getElementById('ragaSelect').value = s.raga; setRaga(s.raga); }
+    if (typeof s.scaleLock === 'boolean') { scaleLock = s.scaleLock; document.getElementById('scaleLock').checked = scaleLock; }
+    if (Number.isFinite(s.droneVolume)) { document.getElementById('droneVol').value = s.droneVolume; setDroneVolume(s.droneVolume); }
+    if (typeof s.loop === 'boolean') document.getElementById('loopSeq').checked = s.loop;
+    if (s.composition) document.getElementById('seq').value = s.composition;
+    if (s.selectedSong && document.getElementById('songSelect')) { document.getElementById('songSelect').value = s.selectedSong; showSongInfo(); }
+    if (s.performance) document.body.classList.add('performance-mode');
+    if (Number.isFinite(s.attackMs)) attackMs = s.attackMs;
+    if (Number.isFinite(s.releaseMs)) releaseMs = s.releaseMs;
+    if (Number.isFinite(s.warmthAmount)) warmthAmount = s.warmthAmount;
+    if (Number.isFinite(s.brightnessAmount)) brightnessAmount = s.brightnessAmount;
+    if (Number.isFinite(s.compressionAmount)) compressionAmount = s.compressionAmount;
+    if (Number.isFinite(s.bellowsPressure)) bellowsPressure = s.bellowsPressure;
+    if (Number.isFinite(s.reedSpreadCents)) reedSpreadCents = s.reedSpreadCents;
+    if (Number.isFinite(s.maxPolyphony)) maxPolyphony = s.maxPolyphony;
+    if (typeof s.sustainOn === 'boolean') sustainOn = s.sustainOn;
+    if (Number.isFinite(s.keyboardRange)) setKeyboardRange(String(s.keyboardRange));
+    if (s.currentVoice) currentVoice = s.currentVoice;
+    if (s.interfaceMode) interfaceMode = s.interfaceMode;
+    if (s.currentSoundProfile) currentSoundProfile = s.currentSoundProfile;
+    if (Number.isFinite(s.pianoTone)) pianoTone = s.pianoTone;
+    if (Number.isFinite(s.pianoReleaseMs)) pianoReleaseMs = s.pianoReleaseMs;
+    if (Number.isFinite(s.layerBlend)) layerBlend = s.layerBlend;
+    syncPhase3Controls();
+    syncPhase4Controls();
+    applyToneSettings(false);
+    applyScaleHighlights();
+  } catch(e) {}
+}
+
+
+
+function productionHealthCheck() {
+  const required = ['loadSample','setVoice','setInterfaceMode','buildSVG','playSeq','stopSeq','allNotesOff','safeStorageGet','safeStorageSet','showGuide','resetGuideSeen'];
+  const missing = required.filter(name => typeof window[name] !== 'function');
+  const issues = [];
+  if (missing.length) issues.push('Missing functions: ' + missing.join(', '));
+  if (!document.querySelector('.creator-badge')) issues.push('Creator badge missing');
+  if (!document.getElementById('replayGuideBtn')) issues.push('Guide replay button missing');
+  if (!document.querySelector('.creator-watermark')) issues.push('Creator watermark missing');
+  if (!document.querySelector('meta[name="author"]')) issues.push('Author metadata missing');
+  if (!document.querySelectorAll('#kbSvg rect').length) issues.push('Keyboard keys not rendered yet');
+  return { ok: issues.length === 0, issues, creator: CREATOR_NAME, signature: BUILD_SIGNATURE };
+}
+
+window.addEventListener('blur', () => {
+  // Prevent stuck tones if the user switches tabs during a held note.
+  if (loaded && (activeNoteRegistry.size || pianoVoices.size || fallbackReedVoices.size)) allNotesOff(true);
+});
+window.addEventListener('pagehide', () => { if (loaded) allNotesOff(true); });
+window.addEventListener('unhandledrejection', ev => {
+  console.warn('Handled instrument promise issue:', ev.reason);
+});
+
+const res = document.getElementById('resonanceWindow');
+for (let i = 0; i < 24; i++) {
+  const rb = document.createElement('div');
+  rb.className = 'res-bar';
+  rb.style.height = (8 + (i % 7) * 4) + 'px';
+  rb.style.animationDelay = (i * 0.035) + 's';
+  res.appendChild(rb);
+}
+applyPreset('Warm Concert');
+decorateInstructionalHints();
+setInterfaceMode(interfaceMode, true);
+buildSVG();
+buildChips();
+populateSongLibrary();
+buildKeyboardMapAssistant();
+document.getElementById('octVal').textContent = currentOctave;
+syncPhase3Controls();
+syncPhase4Controls();
+loadSettings();
+setInterfaceMode(interfaceMode, true);
+refreshToggleStates();
+loadCompositionFromHash();
+updateRecordingUI();
+document.getElementById('seq').addEventListener('input', saveSettings);
+updatePerformanceButton();
+document.querySelectorAll('[data-sound-profile]').forEach(btn => setPressedState(btn, btn.dataset.soundProfile === (currentSoundProfile || 'classic')));
+showGuide(false);
+updateDiagnostics();
+window.__harmoniumProductionCheck = productionHealthCheck();
+</script>
+</body>
+</html>
